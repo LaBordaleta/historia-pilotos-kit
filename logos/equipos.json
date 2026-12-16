@@ -1,0 +1,921 @@
+{
+ "mclaren": {
+  "nombre": "McLaren",
+  "anios": "2018 – hoy",
+  "color": "#FF8000",
+  "color2": "#16141A",
+  "color3": "#47C7FC",
+  "origen": "commons:McLaren 2018 logo.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1",
+   "indycar"
+  ]
+ },
+ "mclaren_mercedes": {
+  "nombre": "McLaren",
+  "anios": "2007 – 2013",
+  "color": "#C9CDD3",
+  "color2": "#E4002B",
+  "color3": "#16141A",
+  "origen": "commons:McLaren 2018 logo.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "mclaren_simbolo": {
+  "nombre": "McLaren",
+  "anios": "símbolo",
+  "color": "#FF8000",
+  "color2": "#16141A",
+  "color3": "#FFFFFF",
+  "origen": "commons:McLaren Speedmark.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1",
+   "indycar"
+  ]
+ },
+ "mclaren_honda": {
+  "nombre": "McLaren Honda",
+  "anios": "2015 – 2017",
+  "color": "#3A3D45",
+  "color2": "#E4002B",
+  "color3": "#FF8000",
+  "origen": "commons:McLaren Honda Logo.png",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "ferrari": {
+  "nombre": "Ferrari",
+  "anios": "hoy",
+  "color": "#DC0000",
+  "color2": "#FFFFFF",
+  "color3": "#FFF200",
+  "origen": "enwiki:Scuderia Ferrari HP logo 24.svg",
+  "licencia": "Fair use",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "ferrari_letras": {
+  "nombre": "Ferrari",
+  "anios": "letras",
+  "color": "#DC0000",
+  "color2": "#FFFFFF",
+  "color3": "#16141A",
+  "origen": "commons:Ferrari wordmark.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1",
+   "resistencia"
+  ]
+ },
+ "mercedes": {
+  "nombre": "Mercedes",
+  "anios": "2026",
+  "color": "#00A19B",
+  "color2": "#16141A",
+  "color3": "#C9CDD3",
+  "origen": "commons:Mercedes-AMG Petronas F1 Team logo (2026).svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "mercedes_2013": {
+  "nombre": "Mercedes",
+  "anios": "2013 – 2025",
+  "color": "#00A19B",
+  "color2": "#C9CDD3",
+  "color3": "#16141A",
+  "origen": "commons:Mercedes AMG Petronas F1 Logo.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "mercedes_2011": {
+  "nombre": "Mercedes GP",
+  "anios": "2010 – 2012",
+  "color": "#8A9097",
+  "color2": "#00A19B",
+  "color3": "#16141A",
+  "origen": "commons:Logo Mercedes GP Petronas 2011.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "mercedes_estrella": {
+  "nombre": "Mercedes",
+  "anios": "estrella",
+  "color": "#8A9097",
+  "color2": "#16141A",
+  "color3": "#00A19B",
+  "origen": "commons:Mercedes-Benz Star.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "redbull": {
+  "nombre": "Red Bull Racing",
+  "anios": "2026",
+  "color": "#1E2A5A",
+  "color2": "#E4002B",
+  "color3": "#FFC906",
+  "origen": "enwiki:Red Bull Racing Logo 2026.svg",
+  "licencia": "Fair use",
+  "oscura": true,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "redbull_2005": {
+  "nombre": "Red Bull Racing",
+  "anios": "2005",
+  "color": "#1E2A5A",
+  "color2": "#E4002B",
+  "color3": "#FFC906",
+  "origen": "commons:Red Bull Racing - 2005 Logo.png",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "racingbulls": {
+  "nombre": "Racing Bulls",
+  "anios": "2024 – hoy",
+  "color": "#2B4BC8",
+  "color2": "#FFFFFF",
+  "color3": "#E4002B",
+  "origen": "enwiki:VCARB F1 logo.svg",
+  "licencia": "Fair use",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "tororosso": {
+  "nombre": "Toro Rosso",
+  "anios": "2006 – 2019",
+  "color": "#1D2C6B",
+  "color2": "#E4002B",
+  "color3": "#C9A13B",
+  "origen": "enwiki:Scuderia Toro Rosso logo.svg",
+  "licencia": "Fair use",
+  "oscura": true,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "alphatauri": {
+  "nombre": "AlphaTauri",
+  "anios": "2020 – 2023",
+  "color": "#20394C",
+  "color2": "#FFFFFF",
+  "color3": "#8A9097",
+  "origen": "enwiki:Scuderia Alpha-Tauri.svg",
+  "licencia": "Fair use",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "williams": {
+  "nombre": "Williams",
+  "anios": "2026",
+  "color": "#1868DB",
+  "color2": "#0A1E5C",
+  "color3": "#FFFFFF",
+  "origen": "commons:Atlassian Williams F1 Team logo.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "williams_2022": {
+  "nombre": "Williams",
+  "anios": "2022 – 2025",
+  "color": "#1868DB",
+  "color2": "#0A1E5C",
+  "color3": "#FFFFFF",
+  "origen": "commons:Williams Racing 2022 logo.svg",
+  "licencia": "CC BY-SA 4.0",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "williams_bmw": {
+  "nombre": "BMW Williams",
+  "anios": "2000 – 2005",
+  "color": "#FFFFFF",
+  "color2": "#14256B",
+  "color3": "#0066B1",
+  "origen": "enwiki:BMW Williams logo.png",
+  "licencia": "Fair use",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "williams_clasico": {
+  "nombre": "Williams",
+  "anios": "hasta 2006",
+  "color": "#14256B",
+  "color2": "#FFC906",
+  "color3": "#E4002B",
+  "origen": "enwiki:Williams logo (old).png",
+  "licencia": "PD",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "williams_martini": {
+  "nombre": "Williams Martini",
+  "anios": "2014 – 2018",
+  "color": "#FFFFFF",
+  "color2": "#14256B",
+  "color3": "#E4002B",
+  "origen": "enwiki:Williams Martini Racing logo.svg",
+  "licencia": "PD",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "renault": {
+  "nombre": "Renault F1",
+  "anios": "2002 – 2011",
+  "color": "#FFD800",
+  "color2": "#0B2A6B",
+  "color3": "#16141A",
+  "origen": "commons:RENAULT F1.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "renault_2016": {
+  "nombre": "Renault",
+  "anios": "2016 – 2020",
+  "color": "#FFD800",
+  "color2": "#16141A",
+  "color3": "#FFFFFF",
+  "origen": "commons:Logo Renault Sport F1.png",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "alpine": {
+  "nombre": "Alpine",
+  "anios": "2021 – hoy",
+  "color": "#0078C1",
+  "color2": "#FF87BC",
+  "color3": "#16141A",
+  "origen": "commons:Alpine F1 Team Logo.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "astonmartin": {
+  "nombre": "Aston Martin",
+  "anios": "2021 – hoy",
+  "color": "#00665E",
+  "color2": "#CEDC00",
+  "color3": "#FFFFFF",
+  "origen": "enwiki:Aston Martin Aramco 2024 logo.png",
+  "licencia": "Fair use",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "racingpoint": {
+  "nombre": "Racing Point",
+  "anios": "2018 – 2020",
+  "color": "#F596C8",
+  "color2": "#1D2C6B",
+  "color3": "#FFFFFF",
+  "origen": "commons:BWT Racing Point Logo.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "forceindia": {
+  "nombre": "Force India",
+  "anios": "2008 – 2018",
+  "color": "#F58020",
+  "color2": "#1E8E3E",
+  "color3": "#16141A",
+  "origen": "commons:Force India.svg",
+  "licencia": "CC BY-SA 4.0",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "brawn": {
+  "nombre": "Brawn GP",
+  "anios": "2009",
+  "color": "#FFFFFF",
+  "color2": "#CDEB00",
+  "color3": "#16141A",
+  "origen": "commons:Brawn GP logo.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "honda_f1": {
+  "nombre": "Honda F1",
+  "anios": "2006 – 2008",
+  "color": "#FFFFFF",
+  "color2": "#CC0000",
+  "color3": "#1E8E3E",
+  "origen": "commons:Logo Honda F1 Racing.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "bar": {
+  "nombre": "BAR",
+  "anios": "1999 – 2005",
+  "color": "#FFFFFF",
+  "color2": "#D5001C",
+  "color3": "#14256B",
+  "origen": "enwiki:BAR logo.png",
+  "licencia": "Fair use",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "benetton": {
+  "nombre": "Benetton",
+  "anios": "1986 – 2001",
+  "color": "#2FA84F",
+  "color2": "#0A5FB4",
+  "color3": "#FFD800",
+  "origen": "enwiki:Benetton Formula logo.jpg",
+  "licencia": "Fair use",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "jordan": {
+  "nombre": "Jordan",
+  "anios": "1991 – 2005",
+  "color": "#FFD800",
+  "color2": "#16141A",
+  "color3": "#E4002B",
+  "origen": "enwiki:Jordan Grand Prix logo.png",
+  "licencia": "Fair use",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "lotus_2012": {
+  "nombre": "Lotus F1",
+  "anios": "2012 – 2015",
+  "color": "#16141A",
+  "color2": "#C9A13B",
+  "color3": "#E4002B",
+  "origen": "commons:Lotus F1 Team logo.jpg",
+  "licencia": "CC BY-SA 3.0",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "sauber": {
+  "nombre": "Sauber",
+  "anios": "1993 – 2018",
+  "color": "#0B2A6B",
+  "color2": "#FFFFFF",
+  "color3": "#E4002B",
+  "origen": "commons:Sauber F1 Team logo.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "bmw_sauber": {
+  "nombre": "BMW Sauber",
+  "anios": "2006 – 2009",
+  "color": "#FFFFFF",
+  "color2": "#14256B",
+  "color3": "#E4002B",
+  "origen": "commons:BMW Sauber F1 Team logo.png",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "kick_sauber": {
+  "nombre": "Stake Kick Sauber",
+  "anios": "2024 – 2025",
+  "color": "#00E701",
+  "color2": "#16141A",
+  "color3": "#FFFFFF",
+  "origen": "commons:Logo of Stake F1 Team Kick Sauber.png",
+  "licencia": "CC0",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "alfaromeo": {
+  "nombre": "Alfa Romeo",
+  "anios": "2019 – 2023",
+  "color": "#A50F2D",
+  "color2": "#FFFFFF",
+  "color3": "#16141A",
+  "origen": "commons:Alfa Romeo F1 Team Stake Logo.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "audi": {
+  "nombre": "Audi F1",
+  "anios": "2026",
+  "color": "#C9CDD3",
+  "color2": "#16141A",
+  "color3": "#F50537",
+  "origen": "commons:Audif1.com logo17 (cropped).svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "cadillac": {
+  "nombre": "Cadillac F1",
+  "anios": "2026",
+  "color": "#16141A",
+  "color2": "#C9CDD3",
+  "color3": "#FFFFFF",
+  "origen": "enwiki:Cadillac Formula 1 Team Logo (2025).svg",
+  "licencia": "Fair use",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "haas": {
+  "nombre": "Haas",
+  "anios": "2026",
+  "color": "#FFFFFF",
+  "color2": "#E6002B",
+  "color3": "#16141A",
+  "origen": "commons:TGR Haas F1 Team Logo (2026).svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "haas_2016": {
+  "nombre": "Haas",
+  "anios": "2016 – 2020",
+  "color": "#C9CDD3",
+  "color2": "#E6002B",
+  "color3": "#16141A",
+  "origen": "commons:Haas F1 Team Logo.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "minardi": {
+  "nombre": "Minardi",
+  "anios": "1985 – 2005",
+  "color": "#16141A",
+  "color2": "#FFD800",
+  "color3": "#FFFFFF",
+  "origen": "commons:Minardi F1 Team.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "tyrrell": {
+  "nombre": "Tyrrell",
+  "anios": "1970 – 1998",
+  "color": "#14256B",
+  "color2": "#FFFFFF",
+  "color3": "#FFD800",
+  "origen": "commons:Tyrrell.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "brabham": {
+  "nombre": "Brabham",
+  "anios": "1962 – 1992",
+  "color": "#FFFFFF",
+  "color2": "#14256B",
+  "color3": "#16141A",
+  "origen": "enwiki:Brabham racing organisation logo.png",
+  "licencia": "Fair use",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "arrows": {
+  "nombre": "Arrows",
+  "anios": "1978 – 2002",
+  "color": "#F58020",
+  "color2": "#16141A",
+  "color3": "#FFFFFF",
+  "origen": "enwiki:Arrows Grand Prix logo.png",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "f1": {
+  "nombre": "Fórmula 1",
+  "anios": "2018 – hoy",
+  "color": "#E10600",
+  "color2": "#16141A",
+  "color3": "#FFFFFF",
+  "origen": "commons:F1.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "f1_clasico": {
+  "nombre": "Fórmula 1",
+  "anios": "1994 – 2017",
+  "color": "#E10600",
+  "color2": "#16141A",
+  "color3": "#FFFFFF",
+  "origen": "commons:F1 logo.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "pirelli": {
+  "nombre": "Pirelli",
+  "anios": "neumáticos",
+  "color": "#FFD800",
+  "color2": "#E4002B",
+  "color3": "#16141A",
+  "origen": "commons:Pirelli - logo full (Italy, 1997).svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "motogp": {
+  "nombre": "MotoGP",
+  "anios": "2024 – hoy",
+  "color": "#E4002B",
+  "color2": "#16141A",
+  "color3": "#FFFFFF",
+  "origen": "commons:MotoGP logo (2024).svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "motogp"
+  ]
+ },
+ "motogp_2007": {
+  "nombre": "MotoGP",
+  "anios": "2007 – 2024",
+  "color": "#16141A",
+  "color2": "#E4002B",
+  "color3": "#FFFFFF",
+  "origen": "commons:MotoGP logo (2007-2024).svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "motogp"
+  ]
+ },
+ "honda": {
+  "nombre": "Honda",
+  "anios": "marca",
+  "color": "#CC0000",
+  "color2": "#FFFFFF",
+  "color3": "#16141A",
+  "origen": "commons:Honda Logo.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "motogp",
+   "indycar"
+  ]
+ },
+ "honda_hrc": {
+  "nombre": "Honda HRC",
+  "anios": "2025 – hoy",
+  "color": "#CC0000",
+  "color2": "#0B2A6B",
+  "color3": "#FFFFFF",
+  "origen": "enwiki:Honda HRC Castrol logo.png",
+  "licencia": "Fair use",
+  "oscura": false,
+  "categoria": [
+   "motogp"
+  ]
+ },
+ "ducati": {
+  "nombre": "Ducati",
+  "anios": "marca",
+  "color": "#CC0000",
+  "color2": "#FFFFFF",
+  "color3": "#16141A",
+  "origen": "commons:Ducati red logo.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "motogp"
+  ]
+ },
+ "ducati_lenovo": {
+  "nombre": "Ducati Lenovo",
+  "anios": "2021 – hoy",
+  "color": "#CC0000",
+  "color2": "#FFFFFF",
+  "color3": "#16141A",
+  "origen": "commons:Ducati Lenovo Team - 2024 logo.png",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "motogp"
+  ]
+ },
+ "yamaha": {
+  "nombre": "Yamaha",
+  "anios": "marca",
+  "color": "#0B2FA0",
+  "color2": "#16141A",
+  "color3": "#FFFFFF",
+  "origen": "commons:Yamaha Motor logo.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "motogp"
+  ]
+ },
+ "aprilia": {
+  "nombre": "Aprilia Racing",
+  "anios": "marca",
+  "color": "#16141A",
+  "color2": "#E4002B",
+  "color3": "#FFFFFF",
+  "origen": "commons:Aprilia Racing Logo.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "motogp"
+  ]
+ },
+ "ktm": {
+  "nombre": "KTM",
+  "anios": "marca",
+  "color": "#FF6600",
+  "color2": "#16141A",
+  "color3": "#FFFFFF",
+  "origen": "commons:KTM-Logo.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "motogp"
+  ]
+ },
+ "suzuki": {
+  "nombre": "Suzuki",
+  "anios": "marca",
+  "color": "#0060A9",
+  "color2": "#C9CDD3",
+  "color3": "#E4002B",
+  "origen": "commons:Suzuki logo 2025.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "motogp"
+  ]
+ },
+ "gresini": {
+  "nombre": "Gresini",
+  "anios": "2017 – hoy",
+  "color": "#7FB8E6",
+  "color2": "#14256B",
+  "color3": "#E4002B",
+  "origen": "enwiki:Gresini Racing Logo 2017.png",
+  "licencia": "Fair use",
+  "oscura": false,
+  "categoria": [
+   "motogp"
+  ]
+ },
+ "indycar": {
+  "nombre": "IndyCar",
+  "anios": "campeonato",
+  "color": "#E4002B",
+  "color2": "#16141A",
+  "color3": "#FFFFFF",
+  "origen": "enwiki:IndyCar Series logo.svg",
+  "licencia": "Fair use",
+  "oscura": false,
+  "categoria": [
+   "indycar"
+  ]
+ },
+ "nascar": {
+  "nombre": "NASCAR",
+  "anios": "campeonato",
+  "color": "#FFD659",
+  "color2": "#E4002B",
+  "color3": "#007AC2",
+  "origen": "enwiki:NASCAR logo 2017.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "nascar"
+  ]
+ },
+ "toyota": {
+  "nombre": "Toyota Gazoo",
+  "anios": "marca",
+  "color": "#E4002B",
+  "color2": "#FFFFFF",
+  "color3": "#16141A",
+  "origen": "commons:Toyota Gazoo Racing stacked logo.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "rally",
+   "resistencia",
+   "nascar"
+  ]
+ },
+ "toleman": {
+  "nombre": "Toleman",
+  "anios": "1981 – 1985",
+  "color": "#14256B",
+  "color2": "#FFFFFF",
+  "color3": "#E4002B",
+  "categoria": [
+   "f1"
+  ]
+ },
+ "lotus": {
+  "nombre": "Lotus",
+  "anios": "1958 – 1994",
+  "color": "#16141A",
+  "color2": "#C9A13B",
+  "color3": "#FFD800",
+  "categoria": [
+   "f1"
+  ]
+ },
+ "ferrari_escudo": {
+  "nombre": "Ferrari",
+  "color": "#DC0000",
+  "color2": "#FFFFFF",
+  "color3": "#FFF200",
+  "origen": "enwiki:Scuderia Ferrari HP logo 24.svg",
+  "anios": "escudo",
+  "recorte": [
+   0,
+   0,
+   0.36,
+   1
+  ],
+  "licencia": "Fair use",
+  "oscura": false,
+  "categoria": [
+   "f1",
+   "resistencia"
+  ]
+ },
+ "mclaren_vodafone": {
+  "nombre": "McLaren Mercedes",
+  "anios": "2007 – 2013 (alargado)",
+  "color": "#C9CDD3",
+  "color2": "#E4002B",
+  "color3": "#16141A",
+  "origen": "commons:Vodafone McLaren Mercedes Logo.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "toyota_f1": {
+  "nombre": "Toyota",
+  "anios": "2002 – 2009",
+  "color": "#E4002B",
+  "color2": "#FFFFFF",
+  "color3": "#16141A",
+  "origen": "commons:Panasonic Toyota Racing logo.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "f1"
+  ]
+ },
+ "repsol_honda": {
+  "nombre": "Repsol Honda",
+  "categoria": [
+   "motogp"
+  ],
+  "anios": "hasta 2024",
+  "color": "#F36F21",
+  "color2": "#E4002B",
+  "color3": "#14256B",
+  "origen": "enwiki:Repsol Honda Team.png",
+  "licencia": "Public domain",
+  "oscura": false,
+  "recorte": [
+   0,
+   0.42,
+   1,
+   0.58
+  ]
+ },
+ "ganassi": {
+  "nombre": "Chip Ganassi",
+  "categoria": [
+   "indycar"
+  ],
+  "anios": "antiguo (con Felix Sabates)",
+  "color": "#1F5FBF",
+  "color2": "#E4002B",
+  "color3": "#FFFFFF",
+  "origen": "commons:CHANCLETA.png",
+  "licencia": "Public domain",
+  "oscura": false
+ },
+ "penske": {
+  "nombre": "Team Penske",
+  "categoria": [
+   "indycar"
+  ],
+  "anios": "IndyCar",
+  "color": "#E4002B",
+  "color2": "#16141A",
+  "color3": "#FFFFFF",
+  "origen": "commons:Team Penske logo.svg",
+  "licencia": "Public domain",
+  "oscura": false
+ },
+ "andretti": {
+  "nombre": "Andretti",
+  "categoria": [
+   "indycar"
+  ],
+  "anios": "IndyCar",
+  "color": "#14256B",
+  "color2": "#E4002B"
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "canal": "",
+ "voz_id": "XJWCXmejYcvojtfGd3Mk",
+ "voz_nombre": "Luca",
+ "modelo_tts": "eleven_multilingual_v2",
+ "ajustes_voz": {
+  "stability": 0.5,
+  "similarity_boost": 0.8,
+  "style": 0.1,
+  "speed": 1.15
+ },
+ "pausa_entre_bloques": 0.9,
+ "palabras_por_minuto": 200,
+ "minutos_objetivo": 15,
+ "imagenes_por_lote": 20,
+ "formato": "16:9",
+ "calidad_imagen": "1k",
+ "lotes_por_proyecto": 4,
+ "estilo_pegatina": "Clean flat 2D cartoon illustration in a friendly editorial explainer style, bold clean black outlines of even width, flat colors with soft cel shading, slightly exaggerated caricature proportions, expressive face. Full figure shown completely, nothing cut off by the frame, centered with generous margin. Isolated on a perfectly flat solid pure chroma green background (#00FF00), no ground, no cast shadow, no scenery, no green anywhere on the subject. No text, no letters, no numbers, no logos, no watermark.",
+ "estilo_objeto": "Inanimate object only, realistic proportions, NOT a character: no face, no eyes, no mouth, no arms. Clean flat 2D cartoon illustration, bold clean black outlines, flat colors with soft cel shading. Whole object visible, centered with generous margin. Isolated on a perfectly flat solid pure chroma green background (#00FF00), no ground, no cast shadow, no green on the object. No text, no letters, no numbers, no logos, no watermark.",
+ "estilo_retrato": "Clean flat 2D cartoon caricature portrait, head and shoulders, facing the viewer, bold clean black outlines, flat colors with soft cel shading, expressive and instantly recognizable. Centered with margin around the hair. Isolated on a perfectly flat solid pure chroma green background (#00FF00), no shadow, no scenery, no green on the subject. No text, no letters, no logos, no watermark.",
+ "estilo_escena": "Clean flat 2D cartoon illustration in a friendly editorial explainer style, bold clean black outlines, flat colors with soft cel shading, detailed but readable background, cinematic wide composition, 16:9. No text, no letters, no numbers, no logos, no watermark, no captions.",
+ "tema": {
+  "fondo": "#F4F1EC",
+  "fondo2": "#DAD5CC",
+  "tinta": "#1B1922",
+  "acento": "#E10600",
+  "papel": "#FFFFFF",
+  "textura": true,
+  "pista": true,
+  "corte": true,
+  "vehiculo": "coche"
+ },
+ "musica_bajo_voz_db": 22,
+ "efectos_db": -17,
+ "final_segundos": 3,
+ "credito_mapas": "Sentinel-2 cloudless 2016 by EOX · s2maps.eu",
+ "minutos_max_lote_2k": 18,
+ "modelo_imagen": "Nano Banana 2.1",
+ "modelo_alto_impacto": "Nano Banana 3",
+ "limite_diario_alto_impacto": 150,
+ "modelos_reserva": [
+  "Nano Banana Pro"
+ ],
+ "musica_por_capitulo": true,
+ "semaforo_segundos": 3.0,
+ "animo_gancho": "accion"
+}

@@ -1,0 +1,273 @@
+diff --git a/src/core.ts b/src/core.ts
+index 9b6fb4b..f765cea 100644
+--- a/src/core.ts
++++ b/src/core.ts
+@@ -294,6 +294,10 @@ export const shapes = {
+     scenes: z.array(z.string().min(1)).min(1).max(50).describe("One image description per scene, in order."),
+     aspect_ratio: z.enum(["16:9", "9:16", "1:1", "4:3", "3:4"]).default("16:9"),
+     download_quality: z.enum(["original", "upscaled"]).optional(),
++    model: z
++      .string()
++      .optional()
++      .describe("Image model for the agent, as its label in Flow's Image defaults (e.g. 'Nano Banana Pro', 'Nano Banana 2.1'). Omitted, or not offered, uses the newest Nano Banana. Pass another one when a model has run out of quota."),
+     references: z
+       .array(
+         z.object({
+@@ -688,7 +692,7 @@ export class LocalCore implements Core {
+     return `${prefix}-${String(Math.max(0, ...onDisk, ...queued) + 1).padStart(2, "0")}`;
+   }
+ 
+-  async agent({ project, scenes, aspect_ratio, download_quality, references, scene_references }: Args<"agent">) {
++  async agent({ project, scenes, aspect_ratio, download_quality, model, references, scene_references }: Args<"agent">) {
+     const output_dir = projectDir(project);
+     if (scene_references && scene_references.length !== scenes.length) {
+       throw new Error(`scene_references has ${scene_references.length} entries for ${scenes.length} scenes; give one list per scene (empty for none).`);
+@@ -707,6 +711,7 @@ export class LocalCore implements Core {
+       max_credits: 0,
+       aspect_ratio,
+       download_quality,
++      agent_model: model,
+       agent_scenes: scenes,
+       output_dir,
+       file_stem: this.nextStem(output_dir, "scene"),
+diff --git a/src/flow.ts b/src/flow.ts
+index 38dffdc..51838dc 100644
+--- a/src/flow.ts
++++ b/src/flow.ts
+@@ -65,12 +65,20 @@ const agentToggle = (page: Page) => page.getByRole("button", { name: /^(Flow )?A
+ 
+ // The agent's own image model, set to the newest Nano Banana like single images. Best effort: a batch never fails over it.
+ // Since 2026-11-21 it is a radio group "Model" inside the "Image defaults" sub-panel (radios "🍌 Nano Banana 2.1" ...).
+-async function pickAgentImageModel(page: Page): Promise<void> {
++async function pickAgentImageModel(page: Page, model?: string): Promise<void> {
+   const radios = page.locator("flow-agent-panel").getByRole("radiogroup", { name: "Model" }).getByRole("radio");
+   if (!(await radios.first().isVisible().catch(() => false))) return;
+-  const names = (await radios.evaluateAll((els) => els.map((e) => e.getAttribute("aria-label") ?? e.textContent ?? ""))).map((t) => t.replace(/\s+/g, " ").trim());
+-  const index = newestNanoBanana(names);
+-  if (index >= 0 && !(await radios.nth(index).isChecked().catch(() => true))) await radios.nth(index).click({ timeout: 4000 }).catch(() => {});
++  // Since 2026-12-06 the radios are bare <input>s inside a <label> that holds the model name.
++  const names = (await radios.evaluateAll((els) => els.map((e) => e.getAttribute("aria-label") || e.closest("label")?.textContent || e.textContent || ""))).map((t) =>
++    t.replace(/radio_button_(un)?checked/g, "").replace(/\s+/g, " ").trim(),
++  );
++  // A named model wins when Flow offers it (e.g. "Nano Banana Pro" after the default one ran out of quota).
++  const wanted = model ? names.findIndex((n) => n.toLowerCase().includes(model.toLowerCase())) : -1;
++  if (model && wanted < 0) console.error(`Agent image model "${model}" not offered (${names.join(" / ")}); using the newest Nano Banana.`);
++  const index = wanted >= 0 ? wanted : newestNanoBanana(names);
++  if (index >= 0 && !(await radios.nth(index).isChecked().catch(() => true))) {
++    await radios.nth(index).click({ timeout: 4000 }).catch(() => radios.nth(index).locator("xpath=ancestor::label[1]").click({ timeout: 4000 }).catch(() => {}));
++  }
+   await pause(page, 400);
+ }
+ 
+@@ -978,6 +986,58 @@ export async function downloadCollection(name: string, dir: string): Promise<str
+   return out.files;
+ }
+ 
++// Second route when gathering a batch into one ZIP fails. The pictures still exist in Flow, so they are fetched without
++// generating anything: one by one from All media, then from the ZIP of whichever collection they ended up in. Seen on
++// 2026-11-27: a minimised window left a whole batch inside the previous batch's collection, and later the drag onto a
++// new collection failed with the pictures still loose.
++export async function recoverImages(page: Page, job: Job | undefined, name: string, wanted: { id: string; stem: string }[]): Promise<Map<string, string>> {
++  const saved = new Map<string, string>();
++  await ensureProjectGrid(page).catch(() => {});
++  const loose = new Set((await scanGrid(page).catch(() => [])).map((a) => a.id));
++  for (const w of wanted) {
++    if (!loose.has(w.id)) continue;
++    if (job) step(job, `recovering image ${saved.size + 1} of ${wanted.length} one by one`);
++    const find: TileResolver = async () => {
++      const tile = mediaTile(page, w.id);
++      // The grid is virtualised: scroll until this tile is mounted.
++      if (!(await tile.count())) await scanGrid(page, (seen) => seen.some((x) => x.id === w.id));
++      await tile.scrollIntoViewIfNeeded({ timeout: 10_000 });
++      return tile;
++    };
++    const [file] = await downloadTile(page, find, w.stem, "original").catch(() => [] as string[]);
++    if (file) saved.set(w.id, file);
++    await pause(page, 800);
++  }
++  const recent = existsSync(MANIFESTS)
++    ? readdirSync(MANIFESTS)
++        .filter((f) => f.endsWith(".json"))
++        .sort((a, b) => statSync(join(MANIFESTS, b)).mtimeMs - statSync(join(MANIFESTS, a)).mtimeMs)
++        .slice(0, 5)
++        .map((f) => f.slice(0, -5))
++    : [];
++  for (const collection of new Set([name, ...recent])) {
++    const pending = wanted.filter((w) => !saved.has(w.id));
++    if (!pending.length) break;
++    try {
++      await ensureProjectGrid(page);
++      // openCollection would create a missing one.
++      if (!(await collectionEntry(page, collection).count())) continue;
++      await openCollection(page, collection);
++      await page.goto(inEnglish(page.url()), { waitUntil: "domcontentloaded" });
++      await pause(page, 2500);
++      const inside = await idsInView(page);
++      if (!pending.some((w) => inside.has(w.id))) continue;
++      if (job) step(job, `recovering ${pending.length} image(s) from the collection "${collection}"`);
++      const zip = await downloadOpenCollection(page, 300_000);
++      for (const [id, file] of unpackCollection(zip, "", pending).saved) saved.set(id, file);
++    } catch {
++      // Try the next collection; whatever stays missing is reported by the caller.
++    }
++  }
++  await ensureProjectGrid(page).catch(() => {});
++  return saved;
++}
++
+ // Flow titles clips itself and happily reuses a title: two takes of the same scene both came back as "Woman climbing
+ // granite wall", which makes a clip impossible to identify by name and cost real time tonight. Renaming each finished
+ // tile to our own scene name fixes it at the source - the user's suggestion, and the right one.
+@@ -1687,6 +1747,12 @@ async function setAgentMode(page: Page, on: boolean): Promise<void> {
+   for (let attempt = 0; attempt < 3; attempt++) {
+     await clearBackdrops(page);
+     await closeAgentSettings(page);
++    // The agent's side panel (open by itself in a new project, 2026-11-27) replaces the prompt box, switch included.
++    const closePanel = page.locator("flow-agent-panel").getByRole("button", { name: "Close", exact: true });
++    if (!(await agent.isVisible().catch(() => false)) && (await closePanel.isVisible().catch(() => false))) {
++      await closePanel.click({ timeout: 5000 }).catch(() => {});
++      await pause(page, 1000);
++    }
+     if (((await agent.getAttribute("aria-pressed").catch(() => null)) === "true") === on) return;
+     await agent.click({ timeout: 8000 }).catch((err: Error) => {
+       const lines = err.message.split("\n").map((l) => l.trim());
+@@ -1700,7 +1766,7 @@ async function setAgentMode(page: Page, on: boolean): Promise<void> {
+ }
+ 
+ // "Never" lets the agent generate without asking; it is switched back to "Always" as soon as the batch ends.
+-async function setAgentSettings(page: Page, confirm: "Always" | "Never", imageAspect?: string): Promise<void> {
++async function setAgentSettings(page: Page, confirm: "Always" | "Never", imageAspect?: string, model?: string): Promise<void> {
+   // Scoped to the prompt box: Flow added a second "Settings" button to the top bar ("View settings", seen 2026-10-13),
+   // and an unscoped lookup matched both and failed every agent batch.
+   // Renamed "Settings" -> "Agent settings" on 2026-11-21; either name works.
+@@ -1717,9 +1783,21 @@ async function setAgentSettings(page: Page, confirm: "Always" | "Never", imageAs
+         await defaults.click();
+         await page.getByRole("heading", { name: "Image defaults" }).waitFor({ state: "visible", timeout: 8000 });
+       }
+-      await panel.getByRole("radio", { name: imageAspect, exact: true }).first().click();
++      // Aspect: radios until 2026-12; since 2026-12-06 a menu button "Aspect ratio: 16:9" whose items are menuitemradio
++      // buttons named "16:9 Widescreen", "1:1 Profile"... (mapped live).
++      const aspectRadio = panel.getByRole("radio", { name: imageAspect, exact: true }).first();
++      if (await aspectRadio.isVisible().catch(() => false)) await aspectRadio.click();
++      else {
++        const menu = panel.getByRole("button", { name: /^Aspect ratio/ }).first();
++        const current = (await menu.getAttribute("aria-label").catch(() => "")) ?? "";
++        if (!current.trim().endsWith(imageAspect)) {
++          await menu.click({ timeout: 5000 });
++          await page.getByRole("menuitemradio", { name: new RegExp(`^${imageAspect}(\\s|$)`) }).first().click({ timeout: 5000 });
++          await pause(page, 500);
++        }
++      }
+       await panel.getByRole("radio", { name: "x1", exact: true }).first().click();
+-      await pickAgentImageModel(page);
++      await pickAgentImageModel(page, model);
+     }
+     await pause(page, 300);
+     // The old panel had a Save button; the new one saves as you go.
+@@ -1927,7 +2005,8 @@ async function agentRound(
+     const el = mediaTile(page, tile.id!);
+     await el.scrollIntoViewIfNeeded();
+     await el.hover();
+-    await el.getByRole("button", { name: "Reuse prompt" }).click();
++    // A DOM click: with a long prompt or references the composer grows over the tile and a mouse click lands on it.
++    await el.getByRole("button", { name: "Reuse prompt" }).evaluate((b) => (b as HTMLElement).click());
+     await pause(page, 900);
+     prompts.push(await page.locator(".ProseMirror").first().innerText());
+   }
+@@ -1950,7 +2029,13 @@ async function agentRound(
+   if ((s.download_quality ?? "original") === "original" && wanted.length) {
+     // The user's way (2026-11-07): gather the whole batch into one collection and fetch it as ONE ZIP, instead of a
+     // tile menu per image (4.2 s each). Originals only; an upscaled batch still goes tile by tile.
+-    const saved = await collectAndDownload(page, job, collectionFor(job), wanted);
++    const saved = await collectAndDownload(page, job, collectionFor(job), wanted).catch(async (err: Error) => {
++      if (!(err instanceof CollectionError)) throw err;
++      const found = await recoverImages(page, job, collectionFor(job), wanted);
++      if (found.size === wanted.length) return found;
++      files.push(...found.values());
++      throw new CollectionError(`${err.message} A second route recovered ${found.size} of ${wanted.length}.`);
++    });
+     files.push(...saved.values());
+   } else {
+     for (const w of wanted) {
+@@ -1958,7 +2043,26 @@ async function agentRound(
+       // New tiles sit at the top of the grid, so a scan is only needed when this one has scrolled out of the page.
+       if (!(await mediaTile(page, w.id).count())) await scanGrid(page, (seen) => seen.some((x) => x.id === w.id));
+       step(job, `downloading scene ${numberOf(w.scene)}`);
+-      files.push(...(await downloadTile(page, mediaTile(page, w.id), w.stem, s.download_quality ?? "original")));
++      const quality = s.download_quality ?? "original";
++      const find: TileResolver = async () => {
++        const tile = mediaTile(page, w.id);
++        if (!(await tile.count())) await scanGrid(page, (seen) => seen.some((x) => x.id === w.id));
++        await tile.scrollIntoViewIfNeeded({ timeout: 10_000 });
++        return tile;
++      };
++      // A failed upscale falls back to the original size. A download that still fails stops the batch as a download
++      // problem: the picture exists in Flow, so it must not be generated again.
++      files.push(
++        ...(await downloadTile(page, find, w.stem, quality)
++          .catch((err: Error) => {
++            if (quality === "original") throw err;
++            step(job, `scene ${numberOf(w.scene)}: upscale failed, saving the original size`);
++            return downloadTile(page, find, w.stem, "original");
++          })
++          .catch((err: Error) => {
++            throw new CollectionError(`Scene ${numberOf(w.scene)} is in Flow but could not be downloaded: ${err.message.split("\n")[0]}`);
++          })),
++      );
+       await pause(page, Math.max(0, downloadPace() - (Date.now() - started)));
+     }
+   }
+@@ -2025,7 +2129,7 @@ export async function runContinue(job: Job): Promise<string[]> {
+     }
+ 
+     // 4. Agent mode asks for confirmation unless told not to, which would stall an unattended run.
+-    await setAgentSettings(page, "Never", s.aspect_ratio ?? "16:9");
++    await setAgentSettings(page, "Never", s.aspect_ratio ?? "16:9", s.agent_model);
+     // Agent mode treats both chips as ingredients and decides what to do with them. Attaching the saved frame is not
+     // enough - without being told, the agent reads it as a style reference and stages a fresh shot. It has to be told
+     // in words that the frame IS the opening frame. (Cost 15 credits to learn on 2026-09-20.)
+@@ -2121,7 +2225,7 @@ export async function runAgentBatch(job: Job): Promise<string[]> {
+     step(job, "switching Agent mode on");
+     await setAgentMode(page, true);
+     step(job, "setting the agent to generate without asking");
+-    await setAgentSettings(page, "Never", s.aspect_ratio ?? "16:9");
++    await setAgentSettings(page, "Never", s.aspect_ratio ?? "16:9", s.agent_model);
+     rounds: for (let round = 0; round < 3; round++) {
+       const todo = scenes.map((_, i) => i).filter((i) => !done.has(i));
+       if (!todo.length) break;
+@@ -2256,8 +2360,14 @@ export async function runAgentBatch(job: Job): Promise<string[]> {
+ // accessible name is "Editable text" (it holds Flow's default name, e.g. "Oct 29 - 22:17").
+ export async function createProject(title?: string): Promise<{ id: string; url: string; title: string }> {
+   const page = await getFlowPage();
+-  await page.goto(inEnglish("https://flow.google.com/"), { waitUntil: "domcontentloaded" });
++  // Keep the Google account the Flow window is on: with several accounts signed in, Flow puts it in the path (/u/1/...).
++  const account = page.url().match(/^https:\/\/flow\.google\.com(\/u\/\d+)?/)?.[1] ?? "";
++  await page.goto(inEnglish(`https://flow.google.com${account}/`), { waitUntil: "domcontentloaded" });
+   const button = page.getByRole("button", { name: /new project/i }).first();
++  // Since 2026-12-14 the home page opens on "Quick flows" and "New project" sits behind the "Projects" tab.
++  const tab = page.getByRole("button", { name: /projects$/i }).filter({ hasText: /Projects/ }).first();
++  await button.or(tab).first().waitFor({ state: "visible", timeout: 30_000 }).catch(() => undefined);
++  if (!(await button.isVisible().catch(() => false))) await tab.click({ timeout: 10_000 }).catch(() => undefined);
+   await button.waitFor({ state: "visible", timeout: 30_000 }).catch(() => {
+     throw new Error("Flow's home page shows no \"New project\" button. Check the Flow window is signed in.");
+   });
+@@ -2274,5 +2384,5 @@ export async function createProject(title?: string): Promise<{ id: string; url:
+     await page.waitForTimeout(1200);
+   }
+   const shown = (await name.inputValue().catch(() => "")) || title || "";
+-  return { id, url: `https://flow.google.com/project/${id}`, title: shown };
++  return { id, url: `https://flow.google.com${account}/project/${id}`, title: shown };
+ }
+diff --git a/src/queue.ts b/src/queue.ts
+index 029f4e5..58226cc 100644
+--- a/src/queue.ts
++++ b/src/queue.ts
+@@ -19,6 +19,8 @@ export interface SceneParams {
+   reference_from?: string;
+   edit_asset?: string;
+   agent_scenes?: string[];
++  // Agent image model label ("Nano Banana Pro"...); absent = newest Nano Banana.
++  agent_model?: string;
+   // The scene number each agent scene is saved as. A retry of scenes 7 and 12 keeps scene-07 and scene-12; without it
+   // the numbers run on from file_stem.
+   agent_numbers?: number[];

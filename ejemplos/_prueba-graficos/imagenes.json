@@ -1,0 +1,54 @@
+{
+ "protagonistas": {
+  "senna": {
+   "nombre": "Ayrton Senna",
+   "anios": "1960 – 1994",
+   "aspecto": "x"
+  }
+ },
+ "imagenes": [
+  {
+   "id": "senna_retrato",
+   "tipo": "retrato",
+   "prot": [
+    "senna"
+   ],
+   "prompt": "x"
+  },
+  {
+   "id": "senna_mclaren",
+   "tipo": "pegatina",
+   "prot": [
+    "senna"
+   ],
+   "prompt": "x"
+  },
+  {
+   "id": "casco_senna",
+   "tipo": "objeto",
+   "prompt": "x"
+  },
+  {
+   "id": "senna_bandera",
+   "tipo": "escena",
+   "prot": [
+    "senna"
+   ],
+   "prompt": "x",
+   "alto_impacto": true
+  },
+  {
+   "id": "senna_conduce",
+   "tipo": "pegatina",
+   "prot": [
+    "senna"
+   ],
+   "prompt": "x"
+  },
+  {
+   "id": "imola_vista",
+   "tipo": "foto",
+   "buscar": "x"
+  }
+ ]
+}

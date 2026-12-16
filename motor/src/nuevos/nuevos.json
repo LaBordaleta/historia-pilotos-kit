@@ -1,0 +1,60 @@
+{
+ "pizarra_boxes": {
+  "componente": "PizarraBoxes",
+  "estado": "listo",
+  "para": "lo que el equipo le enseña desde el muro: puesto, ventaja, vueltas que quedan",
+  "nacio_en": "biblioteca",
+  "fecha": "2026-12-16",
+  "categorias": [
+   "motogp",
+   "f1",
+   "indycar",
+   "resistencia"
+  ],
+  "campos": {
+   "nombre": "a quién va dirigida",
+   "equipo": "logo y colores (o `color`)",
+   "lineas": "[{texto, rotulo, color, en}], 1-4. Corto, como en una pizarra real: «P2», «+1.4», «L5»",
+   "cambia": "palabra en la que el piloto pasa por delante"
+  },
+  "obligatorios": [
+   "lineas"
+  ],
+  "listas": {
+   "lineas": "puesto"
+  },
+  "momentos": {
+   "cambia": 0.7
+  },
+  "sonidos": {
+   "cambia": "motor"
+  },
+  "color_en": [
+   "."
+  ],
+  "cabecera": false,
+  "se_mueve": true,
+  "ejemplo": {
+   "nombre": "Márquez",
+   "equipo": "repsol_honda",
+   "lineas": [
+    {
+     "rotulo": "Puesto",
+     "texto": "P2"
+    },
+    {
+     "rotulo": "Distancia",
+     "texto": "+0.4"
+    },
+    {
+     "rotulo": "Vueltas",
+     "texto": "L3"
+    }
+   ]
+  },
+  "probado": "2026-12-16T19:18:37",
+  "aprendido": [
+   "De 4 a 6 s. Como mucho 4 líneas y textos muy cortos; el piloto pasa al final, cuando ya se ha leído todo."
+  ]
+ }
+}

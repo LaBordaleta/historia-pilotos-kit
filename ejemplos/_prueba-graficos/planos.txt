@@ -1,0 +1,33 @@
+== gancho
+@ Se le para
+Z suzuka
+@ Esta es la historia
+E senna_bandera acerca
+T Ayrton
+== mclaren
+@ En mil novecientos
+K
+@ Ayrton se planta
+P
++ senna_mclaren r
+@ lo mira todo
+P
++ senna_mclaren r
++ casco_senna r | calma
+@ En su propio equipo
+Z duelo
+@ Ese año el título
+Z mundial88
+@ Mira cómo crecen
+Z victorias
+== brasil
+@ En Interlagos
+K
+@ La primera trampa
+Z interlagos
+@ En la recta
+Z vel
+@ Su carrera empieza
+Z equipos
+@ Gana el mundial
+Z titulos

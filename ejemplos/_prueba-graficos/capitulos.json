@@ -1,0 +1,16 @@
+{
+ "mclaren": {
+  "titulo": "McLaren",
+  "anios": "1988 – 1993",
+  "color": "#E4002B",
+  "cara": "senna_retrato",
+  "animo": "accion"
+ },
+ "brasil": {
+  "titulo": "Ganar en casa",
+  "anios": "1991",
+  "color": "#009B3A",
+  "cara": "senna_retrato",
+  "animo": "emotiva"
+ }
+}

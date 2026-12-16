@@ -1,0 +1,206 @@
+{
+ "suzuka": {
+  "tipo": "parrilla",
+  "titulo": "Suzuka 1988",
+  "de": 14,
+  "a": 1,
+  "total": 26,
+  "nombre": "Senna",
+  "color": "#E4002B",
+  "cambia": "vuelta a vuelta"
+ },
+ "duelo": {
+  "tipo": "duelo",
+  "izq": {
+   "nombre": "Senna",
+   "color": "#E4002B",
+   "img": "senna_retrato"
+  },
+  "der": {
+   "nombre": "Prost",
+   "color": "#1F5FBF"
+  },
+  "datos": [
+   {
+    "texto": "Victorias",
+    "izq": 41,
+    "der": 51,
+    "en": "victorias"
+   },
+   {
+    "texto": "Mundiales",
+    "izq": 3,
+    "der": 4,
+    "en": "mundiales"
+   }
+  ]
+ },
+ "mundial88": {
+  "tipo": "clasificacion",
+  "titulo": "Mundial 1988",
+  "cambia": "adelanta",
+  "filas": [
+   {
+    "nombre": "Senna",
+    "puntos": 90,
+    "antes": 79,
+    "color": "#E4002B",
+    "img": "senna_retrato",
+    "destaca": true
+   },
+   {
+    "nombre": "Prost",
+    "puntos": 87,
+    "antes": 84,
+    "color": "#E4002B"
+   },
+   {
+    "nombre": "Berger",
+    "puntos": 41,
+    "antes": 38,
+    "color": "#B00020"
+   },
+   {
+    "nombre": "Boutsen",
+    "puntos": 27,
+    "antes": 25,
+    "color": "#2E8B57"
+   }
+  ]
+ },
+ "victorias": {
+  "tipo": "evolucion",
+  "titulo": "Victorias acumuladas",
+  "series": [
+   {
+    "nombre": "Senna",
+    "color": "#E4002B",
+    "valores": [
+     0,
+     2,
+     4,
+     6,
+     14,
+     20,
+     26,
+     33,
+     36,
+     41,
+     41
+    ]
+   }
+  ],
+  "etiquetas": [
+   "84",
+   "85",
+   "86",
+   "87",
+   "88",
+   "89",
+   "90",
+   "91",
+   "92",
+   "93",
+   "94"
+  ],
+  "marcas_x": [
+   {
+    "i": 4,
+    "texto": "McLaren",
+    "en": "año tras año"
+   }
+  ]
+ },
+ "interlagos": {
+  "tipo": "circuito",
+  "circuito": "interlagos",
+  "girar": 90,
+  "datos": [
+   "Brasil"
+  ],
+  "curvas": [
+   {
+    "texto": "S de Senna",
+    "curva": "S do Senna",
+    "en": "S de Senna"
+   },
+   {
+    "texto": "Ferradura",
+    "en": "Ferradura"
+   }
+  ],
+  "tramos": [
+   {
+    "curva": "Ferradura",
+    "margen": 0.05,
+    "en": "decide"
+   }
+  ],
+  "coches": [
+   {
+    "color": "#FFC400",
+    "texto": "Senna",
+    "en": "primera trampa"
+   }
+  ]
+ },
+ "vel": {
+  "tipo": "velocimetro",
+  "titulo": "Recta de meta",
+  "valor": 300,
+  "en": "pasa"
+ },
+ "equipos": {
+  "tipo": "trayectoria",
+  "titulo": "Su carrera",
+  "hitos": [
+   {
+    "anio": "1984",
+    "texto": "Toleman",
+    "color": "#3A6EA5",
+    "en": "Toleman"
+   },
+   {
+    "anio": "1985",
+    "texto": "Lotus",
+    "color": "#1B1922",
+    "en": "Lotus"
+   },
+   {
+    "anio": "1988",
+    "texto": "McLaren",
+    "color": "#E4002B",
+    "campeon": true,
+    "img": "senna_retrato",
+    "en": "McLaren"
+   },
+   {
+    "anio": "1994",
+    "texto": "Williams",
+    "color": "#1F4E9E",
+    "en": "Williams"
+   }
+  ]
+ },
+ "titulos": {
+  "tipo": "palmares",
+  "titulo": "Campeón del mundo",
+  "copas": [
+   {
+    "anio": "1988",
+    "texto": "McLaren",
+    "en": "ochenta y ocho"
+   },
+   {
+    "anio": "1990",
+    "texto": "McLaren",
+    "en": "noventa y el"
+   },
+   {
+    "anio": "1991",
+    "texto": "McLaren",
+    "en": "noventa y uno"
+   }
+  ]
+ }
+}
