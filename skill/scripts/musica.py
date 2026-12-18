@@ -224,6 +224,30 @@ def _tramo(x, n):
     return out[:n]
 
 
+# Bloques de música por momento de la vida: subcarpetas «1 Gancho», «2 Infancia»… de carpeta_musica. Los ánimos viejos también valen.
+EQUIVALE = {"accion": ["carrera"], "epica": ["gloria", "gancho"], "tension": ["rivalidad"], "emotiva": ["caida", "legado"]}
+
+
+def biblioteca(cfg):
+    """{tema: ánimo} con las subcarpetas de carpeta_musica y, de reserva, los sueltos de carpeta_musica_extra (con su categorias.json)."""
+    base, res = Path(cfg["carpeta_musica"]), {}
+    for sub in sorted(x for x in base.iterdir() if x.is_dir()):
+        animo = re.sub(r"^\d+\s*", "", sub.name).strip().lower()
+        res.update({f: animo for f in sorted(sub.iterdir()) if f.suffix.lower() in EXTENSIONES})
+    for c in [base] + ([Path(cfg["carpeta_musica_extra"])] if cfg.get("carpeta_musica_extra") else []):
+        if c.exists():
+            cats = categorias(c)
+            res.update({f: cats.get(f.stem, "accion") for f in sorted(c.iterdir()) if f.suffix.lower() in EXTENSIONES})
+    return res
+
+
+def encaje(pedido, tiene):
+    """0 = el bloque pedido; 1 = un ánimo equivalente; 2 = no encaja."""
+    if pedido == tiene:
+        return 0
+    return 1 if tiene in EQUIVALE.get(pedido, []) or pedido in EQUIVALE.get(tiene, []) else 2
+
+
 def preparar_capitulos(proyecto, cfg, total, voz, nueva=False):
     import numpy as np
     ficha, salida = proyecto / "musica.json", proyecto / "musica.wav"
@@ -233,11 +257,11 @@ def preparar_capitulos(proyecto, cfg, total, voz, nueva=False):
     f_caps = proyecto / "capitulos.json"
     defs = leer_json(f_caps) if f_caps.exists() else {}
     nombres = list(defs)
-    animos = [cfg.get("animo_gancho", "accion")] + [defs[nombres[p["numero"] - 1]].get("animo", "epica") for p in video["planos"] if p["tipo"] == "capitulo"]
-    carpeta = Path(cfg["carpeta_musica"])
-    todos = sorted(f for f in carpeta.iterdir() if f.suffix.lower() in EXTENSIONES)
+    animos = [cfg.get("animo_gancho", "gancho")] + [defs[nombres[p["numero"] - 1]].get("animo", "epica") for p in video["planos"] if p["tipo"] == "capitulo"]
+    cats = biblioteca(cfg)
+    todos = sorted(cats)
     if len(todos) < 2:
-        fin(f"Hacen falta al menos 2 temas en {carpeta}")
+        fin(f"Hacen falta al menos 2 temas en {cfg['carpeta_musica']}")
     guardado = leer_json(ficha) if ficha.exists() and not nueva else None
     if guardado and (guardado.get("inicios") != [round(t, 3) for t in inicios] or guardado.get("animos") != animos or not all(Path(t).exists() for t in guardado.get("temas", []))):
         guardado = None
@@ -248,9 +272,9 @@ def preparar_capitulos(proyecto, cfg, total, voz, nueva=False):
         orden = todos[:]
         random.shuffle(orden)
         orden.sort(key=lambda f: usos["temas"].get(f.name, 0))
-        cats, temas = categorias(carpeta), []
+        temas = []
         for an in animos:  # del ánimo pedido y sin repetir dentro del vídeo mientras se pueda
-            temas.append(min(orden, key=lambda f: (temas.count(f), cats.get(f.stem, "accion") != an, orden.index(f))))
+            temas.append(min(orden, key=lambda f: (temas.count(f), encaje(an, cats[f]), orden.index(f))))
         usos["turno"] += 1
         for f in set(temas):
             usos["temas"][f.name] = usos["turno"]
@@ -288,5 +312,5 @@ def preparar_capitulos(proyecto, cfg, total, voz, nueva=False):
         w.setframerate(FREC)
         w.writeframes(datos)
     guardar_json(ficha, clave)
-    print("Música por capítulo: " + " | ".join(t.stem for t in temas))
+    print("Música por capítulo: " + " | ".join(f"{a}: {t.stem}" for a, t in zip(animos, temas)))
     return salida

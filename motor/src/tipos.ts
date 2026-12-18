@@ -82,7 +82,7 @@ export type PlanoSuscribir = PlanoBase & {
   caras?: Img[]; // bustos de los protagonistas
 };
 // ---- Gráficos de carreras (Carreras.tsx) ----
-export type PlanoCapitulo = PlanoBase & {tipo: 'capitulo'; numero: number; titulo: string; anios?: string; color: string; img?: Img; logo?: Img; apaga: number};
+export type PlanoCapitulo = PlanoBase & {tipo: 'capitulo'; numero: number; titulo: string; anios?: string; color: string; img?: Img; logo?: Img; apaga: number; etapa?: string; fondo?: Img; foco?: string; total?: number};
 export type PlanoCircuito = PlanoBase & {
   tipo: 'circuito';
   nombre: string;
@@ -140,7 +140,7 @@ export type PlanoRadio = PlanoBase & {tipo: 'radio'; nombre: string; color: stri
 export type PlanoPortada = PlanoBase & {tipo: 'portada'; cabecera?: string; titular: string; entradilla?: string; dia?: string; img?: Img; entra: number};
 export type PlanoCuentas = PlanoBase & {tipo: 'cuentas'; titulo?: string; img?: Img; condiciones: {texto: string; ok: boolean; entra: number; resuelve: number}[]};
 export type PlanoRelaciones = PlanoBase & {tipo: 'relaciones'; centro: Persona; personas: {nombre: string; rol: string; color?: string; rival?: boolean; img?: Img; logo?: Img; entra: number}[]};
-export type PlanoVinetas = PlanoBase & {tipo: 'vinetas'; vinetas: {img: Img; texto?: string; entra: number}[]};
+export type PlanoVinetas = PlanoBase & {tipo: 'vinetas'; vinetas: {img: Img; texto?: string; entra: number; texto_entra?: number}[]};
 export type PlanoAntesDespues = PlanoBase & {tipo: 'antes_despues'; antes: {img: Img; texto?: string}; despues: {img: Img; texto?: string}; cambia: number};
 export type PlanoCronometro = PlanoBase & {tipo: 'cronometro'; titulo?: string; segundos: number; decimales?: number; texto?: string; color?: string; entra: number; dura_cuenta?: number};
 export type PlanoBandera = PlanoBase & {tipo: 'bandera'; bandera: 'amarilla' | 'roja' | 'verde' | 'azul' | 'negra' | 'cuadros' | 'blanca'; texto?: string; entra: number};
@@ -187,7 +187,10 @@ export type Tema = {
   comillas?: [string, string]; // comillas de las citas: «» en español, “” en inglés
 };
 
+export type Aviso = {desde: number; dura: number; like: number; clic: number; lado: 'izq' | 'der'; boton: string[]};
+
 export type Video = {
+  avisos?: Aviso[]; // botón discreto de like y suscríbete, encima de los planos
   fps: number;
   total: number;
   tema: Tema;

@@ -28,6 +28,7 @@ EFECTOS = {  # tipo de suceso -> (familia de archivos, ganancia en dB)
     "luz": ("tic", -3), "salida": ("sube", -2), "copa": ("ding", -5), "puesto": ("sube", -5), "motor": ("sube", -3),
     "acierto": ("acierto", -5), "fallo": ("error", -6), "foto": ("obturador", 0),
     "galeria": ("click", -2), "clic": ("click", 2), "campana": ("campana", -3),
+    "arranque": ("arranque", 2), "encendido": ("encendido", 4),
 }
 
 
@@ -79,11 +80,18 @@ def hojas(d, cfg, de, a):
     video = leer_json(d / "publico" / "video.json")
     marcas = [p["desde"] + min(p["dura"] - 1, max(12, int(p["dura"] * 0.7))) for p in video["planos"]
               if de * FPS <= p["desde"] <= a * FPS]
+    # los planos que se construyen pieza a pieza se miran también al empezar (¿vacío?) y al acabar (¿algo tapado?)
+    marcas = sorted(set(marcas) | {m for p in video["planos"] if p["tipo"] != "escena" and de * FPS <= p["desde"] <= a * FPS
+                                   for m in (p["desde"] + min(9, p["dura"] - 1), p["desde"] + p["dura"] - 2)})
     dir_f = d / "montaje" / "fotos"
     for f in dir_f.glob("f_*.png"):
         f.unlink()
     nodo(cfg, ["--publico", d / "publico", "--fotos", ",".join(map(str, marcas)), "--dir", dir_f])
     fotos = sorted(dir_f.glob("f_*.png"))
+    for f in fotos:
+        im = Image.open(f).convert("L").resize((96, 54))
+        if im.getextrema()[1] - im.getextrema()[0] < 40:
+            print(f"  AVISO VACÍO: pantalla sin nada en el segundo {int(f.stem[2:]) / FPS:.1f}")
     cols, por = 4, 20
     for h in range(0, len(fotos), por):
         trozo = fotos[h:h + por]

@@ -55,8 +55,8 @@ def main():
     minuto = lambda i: f"{int(i / PPM)}:{int(i / PPM * 60 % 60):02d}"  # noqa: E731
     caps = [k for k, (t, _) in enumerate(bloques) if norm(t)[0] not in ("gancho", "suscribete", "cierre")]
     print(f"{len(ws)} palabras, unos {len(ws) / PPM:.1f} min\n")
-    if not 2700 <= len(ws) <= 3100:
-        av.append(f"LARGO: {len(ws)} palabras; para 15 minutos hacen falta 2.700-3.100")
+    if not 2300 <= len(ws) <= 3600:
+        av.append(f"DURACIÓN: {len(ws)} palabras; el vídeo debe durar de 12 a 18 minutos (2.300-3.600)")
 
     # gancho
     if not bloques or norm(bloques[0][0])[0] != "gancho":

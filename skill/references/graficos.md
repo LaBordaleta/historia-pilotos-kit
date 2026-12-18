@@ -144,8 +144,7 @@ Todo queda en la biblioteca común (`PILOTOS/logos`, `hoja_logos.jpg`) con su ca
 - Usa el de su época también en equipos pequeños: `toyota_f1` para 2002-2009, no `toyota`.
 - Pequeños, no los amplíes a pantalla completa: `mclaren_honda`, `williams_bmw`, `williams_clasico`, `brabham`, `benetton`, `renault_2016`, `honda_hrc`.
 - Los colores de la biblioteca son aproximados: comprueba el mono de **ese año** en una foto y corrige con `color`/`color2`/`color3` en el gráfico si cambió.
-- Suelto, junto a los personajes o sobre una escena: `L mclaren | <palabra>` en planos.txt (opciones `x=, y=, a=, sale=`).
-- En el semáforo: `"equipo"` en `capitulos.json`.
+- Suelto, junto a los personajes o sobre una escena: `L mclaren | <palabra>` en planos.txt (opción `sale=`; `a=120` = 20 % más grande; se coloca solo).
 
 **En los monos y coches de Flow**: Flow deforma los logos, así que se pide el mono liso («plain chest, no logos») y el real se estampa después de recortar:
 ```json
@@ -155,18 +154,21 @@ Todo queda en la biblioteca común (`PILOTOS/logos`, `hoja_logos.jpg`) con su ca
 
 Los logos identifican al equipo del que se habla: nunca en la imagen del canal, en la miniatura como si fuera un vídeo oficial, ni alterados. `kick_sauber` y `alfaromeo` llevan una marca de apuestas: usa el nombre escrito o consúltalo con el usuario.
 
-## Semáforo de capítulo (`K`)
-Primer plano de cada capítulo: se encienden las cinco luces, se apagan y sale el título con la cara de esa época y el logo. Dura al menos 3 s y cambia la música. Sale de `capitulos.json`:
+## Separador de capítulo (`K`)
+Separador de capítulo (`Separador.tsx`): la etapa de su vida en grande, el título entre comillas debajo, una escena al lado y, al pie, la pista de su vida con una parada por capítulo por la que avanza su cara de esa época. Sale de `capitulos.json`; `etapa` e `imagen` (id de una escena del capítulo; `foco` «50% 30%» recorta) son lo que le da sentido. La etapa no destripa el capítulo:
 ```json
-{"mclaren": {"titulo": "Enemigo en casa", "anios": "2007", "color": "#E4002B", "equipo": "mclaren_mercedes", "cara": "ham_mclaren_retrato", "animo": "accion"}}
+{"mclaren": {"etapa": "El debut", "titulo": "Enemigo en casa", "imagen": "c3_garaje", "anios": "2007", "color": "#E4002B", "equipo": "mclaren_mercedes", "cara": "ham_mclaren_retrato", "animo": "accion"}}
 ```
-El id es el del bloque de `planos.txt` (`== mclaren`) y el orden es el del vídeo. `animo`: `accion`, `epica`, `tension` o `emotiva`. El `color` tiñe todo el capítulo: que se lea sobre blanco.
+
+`imagen` del separador: solo se ve el centro-derecha y recortada; elige una con la cara centrada y que no destripe cómo acaba el capítulo. Míralo en las hojas.
+El id es el del bloque de `planos.txt` (`== mclaren`) y el orden es el del vídeo. `animo`: el bloque de música (subcarpetas de `carpeta_musica`): `infancia`, `ascenso`, `carrera`, `rivalidad`, `caida`, `gloria` o `legado` (el gancho usa solo `gancho`). El `color` tiñe todo el capítulo: que se lea sobre blanco.
 
 ## Ritmo y variedad
-- 18-26 gráficos por vídeo, 4-8 s cada uno. **Mínimo 12 tipos distintos**, ninguno más de 3 veces y nunca dos iguales seguidos. `preparar.py` avisa.
-- Nunca 75 s sin uno. Entre gráfico y gráfico, escenas y fotos: no encadenes más de dos gráficos.
-- **Una comparativa en cada capítulo que lo permita**: contra su compañero, contra el rival de ese año, contra su propia temporada anterior o contra la historia.
-- Cada capítulo tiene un gráfico fuerte en su momento decisivo, no un resumen después.
+- **Los justos, con sentido y creativos** (norma del usuario): 8-12 en 15 minutos, 4-8 s cada uno. Ninguno más de 2 veces, y la segunda con otro aspecto. `preparar.py` avisa si te pasas.
+- Antes de poner uno: ¿se entiende peor sin él? Si la voz ya lo deja claro, va una escena. Puede haber un capítulo entero sin gráficos.
+- Nunca dos seguidos. Como mucho uno o dos por capítulo, en su momento decisivo, no un resumen después.
+- Prefiere el que nace de la historia (un objeto, un gesto, un lugar) a la tabla o el panel. Comparativas, una o dos en todo el vídeo.
+- El rojo, solo para lo decisivo: carteles y rótulos van en oscuro o blanco.
 - Al repetir un tema (otro fichaje, otro rival) cambia de plano: primer rival con `duelo`, el segundo con `comparativa`, el tercero con `companeros`.
 - En el gancho, ningún gráfico que revele el resultado: `cuentas` sin `resuelve`, `circuito`, `radio`, `bandera`.
 

@@ -3,7 +3,9 @@ name: historia-pilotos
 description: Fábrica de vídeos en español del formato «La historia entera de [piloto] en 15 minutos»: la vida de una estrella de las carreras (Fórmula 1, MotoGP, rallies, IndyCar…) desde la infancia hasta hoy, en caricatura estilo Detective Explica con muchos gráficos. Gancho y guion (los aprueba el usuario), voz en ElevenLabs, bustos y escenas en Google Flow, fotos libres y montaje en Remotion con 53 tipos de gráfico (tablas de pilotos y constructores, monos y logos reales de cada equipo, fichajes, comparativas, duelos, circuitos, maniobras, estrategia…), música y efectos suaves. También miniatura, título y descripción. Úsala cuando el usuario pida «la historia de Hamilton», «la vida de Alonso, Senna, Rossi, Márquez…», un vídeo de un piloto, del canal de pilotos o de carreras, temas o planos para ese canal, o retomar o corregir uno de estos vídeos, aunque no nombre la skill. Para grupos de pilotos y cómo murió cada uno, usa como-murio-cada-uno.
 ---
 
-# «La historia entera de X en 15 minutos»
+# «La historia entera de X en N minutos»
+
+**Duración variable, de 12 a 18 minutos** (lo pidió el usuario el 2026-12-17): la que pida la historia, y distinta de la de los vídeos anteriores (Hamilton y Schumacher, 15). Se decide con la escaleta y se le dice. El título lleva los minutos reales. Donde estos textos digan 15, vale la duración elegida.
 
 Las carpetas de este PC están en `config.local.json`: `carpeta_videos` (cada vídeo en `<slug>`, aquí `<P>`), `motor` (Remotion, propio de esta skill) y `carpeta_musica`. La carpeta que las contiene se llama aquí `PILOTOS`. Scripts: `scripts/` de esta skill, con ruta completa. Todos retoman donde se quedaron.
 
@@ -14,8 +16,9 @@ El usuario escribe en español y va rápido: sé directo, haz tú lo técnico y 
 - **Un gancho con cariño**: es lo que más se trabaja. Una escena real de su vida, con una persona y algo que perder, contada en caliente y cortada antes de resolverse. Tres arranques distintos antes de elegir uno.
 - **Retención**: siempre hay una pregunta abierta y algo cambia cada 60-90 s (`hilos.json`, lo mide `revisar_guion.py`).
 - **Dinamismo constante, al servicio de la historia**: algo nuevo cada 2-4 s, nunca más de 5 s quieto (3 s en el gancho); lo mide `preparar.py` con «RITMO». La excepción es el silencio de un momento duro: ahí, parar es lo fuerte.
-- **Un popurrí dinámico**: caricatura a pantalla completa, personajes sobre fondo neutro, gráficos de carreras, fotos reales, mapas y algún clip animado, mezclados. `preparar.py` mide el reparto y avisa con «VARIEDAD» si se vuelve monótono; esos avisos se arreglan, no se ignoran.
-- **Variedad de planos**: hay un catálogo de 53 gráficos y 7 ambientes en `references/graficos.md`, con una tabla de «qué cuenta la voz → qué plano». En un vídeo entran al menos 12 tipos distintos y una comparativa por capítulo.
+- **Un popurrí dinámico**: caricatura a pantalla completa, personajes sobre fondo neutro, gráficos de carreras, fotos reales, mapas y un clip animado al arrancar, mezclados. `preparar.py` mide el reparto y avisa con «VARIEDAD» si se vuelve monótono; esos avisos se arreglan, no se ignoran.
+- **Variedad de planos**: hay un catálogo de 53 gráficos y 7 ambientes en `references/graficos.md`, con una tabla de «qué cuenta la voz → qué plano». **Es un menú, no una lista que cumplir.**
+- **Gráficos, los justos** (lo pidió el usuario): unos 8-12 en 15 minutos, cada uno porque cuenta algo mejor que una escena, creativo y sin repetirse. Nada de abusar de carteles, y menos rojos: el rojo, solo para lo decisivo. Ante la duda, escena.
 - **La skill crece con cada vídeo**: cada uno aporta 2-4 planos o recetas hechos a medida de su historia, que se guardan y quedan para los siguientes (`references/planos_a_medida.md`).
 - **Escuderías con su logo real y el piloto con el mono de cada etapa**: biblioteca `PILOTOS/logos`.
 - **Los bustos primero**: no se genera ninguna escena hasta que aprueba el parecido de cada persona.
@@ -23,6 +26,7 @@ El usuario escribe en español y va rápido: sé directo, haz tú lo técnico y 
 - **Datos comprobados**: es un público que se los sabe. Puntos, puestos, vueltas y fechas, con fuente en `datos.md`. Un gráfico con un dato mal hunde el vídeo.
 - **Efectos discretos** (-17 dB) y música 22 dB por debajo de la voz, que cambia en cada semáforo.
 - **Anatomía**: contar brazos, manos y piernas en todas las imágenes, en grande. Tres brazos es inadmisible.
+- **Dos avisos de suscripción en cada vídeo**: botón pequeño de like y suscríbete a mitad del capítulo 1, sin voz, y pausa de 8-12 s con voz a la mitad del vídeo, entre dos capítulos. `preparar.py` avisa si falta alguno.
 - El narrador nunca dice su nombre.
 
 ## Puntos de control
@@ -53,10 +57,10 @@ Investiga con WebSearch, siempre hasta **hoy**: equipo actual, última temporada
 Repasa `references/que_contar.md` (64 temas posibles de una biografía, cada uno con sus planos) y marca los que tiene este piloto. Lee `references/guion.md` y escribe `historia.md` (la columna: qué quiere, qué se lo impide, qué paga, cómo cambia, la pregunta). Puntúa 2-3 escenas para el gancho y recomienda una. Enseña la historia en tres frases, el gancho escrito entero con otros dos arranques, la escaleta (6-8 capítulos, con el giro de cada uno) y la lista de bustos → aprobación. Para elegir piloto, `references/temas.md`.
 
 ## 2. Guion
-`<P>/guion.md`: `## Gancho`, un `## <Título>` por capítulo, `## Suscríbete` a la mitad y `## Cierre`. Unas 2.900 palabras para 15 min (200/min), unos 17.000 caracteres de voz. Números escritos como se dicen. Con él, `hilos.json`. Haz el repaso en frío (apartado 8 de `guion.md`), `python scripts/revisar_guion.py --proyecto <P>` y arregla los avisos **antes** de enseñarlo. Enlace al guion → aprobación.
+`<P>/guion.md`: `## Gancho`, un `## <Título>` por capítulo, `## Suscríbete` a la mitad y `## Cierre`. Unas 190-200 palabras por minuto de la duración elegida (2.900 para 15 min, 3.400 para 17), unos 17.000 caracteres de voz. Números escritos como se dicen. Con él, `hilos.json`. Haz el repaso en frío (apartado 8 de `guion.md`), `python scripts/revisar_guion.py --proyecto <P>` y arregla los avisos **antes** de enseñarlo. Enlace al guion → aprobación.
 
 ## 3. Voz
-`python scripts/voz.py --proyecto <P>` → `voz.wav` y `palabras.json`. Informa de duración y créditos restantes. Si pasa de 15:30 o no llega a 14, dilo: el título promete 15 minutos. Busca restos de voz sueltos (<0,2 s) entre bloques. Si graba él: `voz_propia.py`.
+`python scripts/voz.py --proyecto <P>` → `voz.wav` y `palabras.json`. Informa de duración y créditos restantes. Si se aparta más de 30 s de los minutos elegidos, cambia los minutos del título o, si conviene,, `ajustar_pausas.py --proyecto <P> --objetivo 15:25` encoge los silencios sin gastar créditos (Luca va a 185 palabras/min con muchas frases cortas, no a 200: con guion de 3.080 salió 16:39). Si aun así pasa, o no llega a 14, dilo: el título promete 15 minutos. Busca restos de voz sueltos (<0,2 s) entre bloques. Si graba él: `voz_propia.py`.
 
 ## 4. Bustos (antes que ninguna otra imagen)
 Lee `references/imagenes.md`. En `<P>/imagenes.json`, el piloto y todos los que tengan peso en la historia (jefe, padre, compañero, rivales): 6-10 personas.
@@ -71,16 +75,16 @@ Lee `references/graficos.md`, `references/planos_nuevos.md`, `references/recetas
 - **`escaleta_visual.md`** antes que nada: recorre el guion frase a frase y apunta qué dato, equipo, rival, lugar o frase textual sale y qué plano le toca (tabla de `graficos.md`). De ahí sale la lista de datos que faltan: búscalos y apúntalos en `datos.md` con su fuente antes de seguir.
 - **`planos_medida.md`**: lo que el catálogo no cuenta bien. Lee `references/planos_a_medida.md`, mira `planos_nuevos.md` y `recetas.md` por si ya se hizo, y crea lo que falte (`planos_nuevos.py --crear`, `--probar`).
 - `logos.json`: los equipos y campeonatos de **este** vídeo. Búscalos (`logos.py --buscar`), revísalos (`--revisar`) y pide al usuario, juntos, los que falten. Ver «Logos» en `graficos.md`.
-- `capitulos.json`: título, años, **color y `equipo` (logo)**, cara de esa época y ánimo de la música. El color tiñe todo el capítulo.
+- `capitulos.json`: **etapa de su vida** («Infancia», «El debut», «Años difíciles»…), título, `imagen` (escena para el separador), años, **color y `equipo` (logo)**, cara de esa época y ánimo de la música. El color tiñe todo el capítulo.
 - `graficos.json` y `circuitos.json` (`circuitos.py` → mira `montaje/hoja_circuitos.jpg`).
 - `planos.txt` → `construir_planos.py <P>`.
 - `fichas.json` (piloto y rivales principales: país, títulos, dorsal).
 
-Reparto objetivo: escenas 35-45 %, gráficos 20-30 %, fondo neutro 10-20 %, fotos reales 5-10 %, mapas y clips lo demás. Algo nuevo cada 2-4 s.
+Reparto objetivo: escenas 50-60 %, gráficos 10-15 % (8-12 en total), fondo neutro 10-20 %, fotos reales 5-10 %, mapas y clips lo demás. Algo nuevo cada 2-4 s.
 
 ## 6. Imágenes
 1. `imagenes.py --fase resto` + `vigilante.py` en segundo plano (180-230 imágenes para 15 min, lotes de 20 en 1k). Gancho, bustos y miniatura con Nano Banana 3; el resto con 2.1. El vigilante reinicia Flow solo.
-2. **1-3 clips animados** (Flow, con la ilustración como primer fotograma, 12-15 créditos cada uno): al menos uno en el gancho. Van en `publico/clips/` y se ponen con `V clips/x.mp4`. Si son más de 3, di antes el gasto.
+2. **Un solo clip animado, en el arranque del gancho** (Flow, con la ilustración como primer fotograma, 4 s, 12 créditos). El usuario no quiere más vídeos generados: el resto, imagen fija con movimiento de cámara. Va en `publico/clips/` y se pone con `V clips/x.mp4`, sin audio.
 3. Fotos reales: `fotos.py` → mira la hoja y elige. Mapas: `mapas.py`.
 4. `recortar.py --hoja` y mira todas: parecido, época y mono correctos, anatomía (máximo 9 por hoja, en grande), coches con cuatro ruedas y sin texto inventado.
 5. Logos reales en monos y coches: campo `logos` en imagenes.json y `logos.py --proyecto <P> --poner`. Repítelo si vuelves a recortar.

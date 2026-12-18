@@ -90,7 +90,10 @@ Los orígenes son donde más gente se va: se cuentan con **una escena con confli
 
 **Emoción sin inventar.** Todo lo que se cuenta pasó y está en `datos.md`. Los gestos, frases y sentimientos salen de entrevistas, vídeos o testigos («años después contó que…»). Nunca diálogos ni pensamientos imaginados. Si no se sabe, se usa a favor: «de aquella reunión nadie ha querido hablar». Sin tomar partido en polémicas: los hechos, lo que dijo cada lado y qué se decidió. Sin insultos y sin recrearse en accidentes o muertes. Nada copiado de documentales o de otros canales.
 
-## 6. Suscríbete (a la mitad)
+## 6. Suscríbete (dos veces)
+**Botón discreto, sin voz**: like + suscríbete en una esquina, 5,5 s, hacia la mitad del capítulo 1 (orden `B`, ver `escenas.md`). La historia no se para.
+
+**Pausa a la mitad justa del vídeo (40-60 %), entre dos capítulos, 8-12 s**: la historia se detiene y la voz lo pide.
 Bloque `## Suscríbete`, 25-40 palabras, entre dos capítulos y con algo fuerte pendiente. Dice «suscríbete» y «campanita», y que es gratis y ayuda muchísimo a seguir con el proyecto. Frase distinta en cada vídeo. Ejemplo: «Parada en boxes, muy rápida: si te está gustando la historia, suscríbete y dale a la campanita. Es gratis, no cuesta nada y nos ayuda muchísimo a seguir. Volvemos a pista.»
 
 ## 7. Cierre (25-40 s)
@@ -109,3 +112,8 @@ Luego, `python scripts/revisar_guion.py --proyecto <P>`: mide gancho, cifras, fr
 
 ## Datos
 Todo sale de `datos.md` con fuente; las cifras de carreras, contrastadas en dos sitios. Ojo con: sistemas de puntos que cambian según el año, resultados descartados (antes de 1991), sanciones posteriores y la longitud del circuito en aquella época.
+
+## Apodos: comprobados, y de esa persona
+En Schumacher se usó «el hombre de hielo» como imagen propia, y es el apodo de **Kimi Räikkönen** («Iceman»). El usuario lo llamó «error garrafal»: hubo que rehacer voz, dibujos y título. Antes de escribir el gancho:
+- Busca los apodos reales del piloto y apúntalos en `datos.md` con fuente (Schumacher: el Káiser, Schumi, Barón Rojo).
+- Cualquier metáfora que suene a apodo («el hombre de…», «el rey de…», «el profesor») se busca junto a la palabra F1/MotoGP, por si ya es de otro.

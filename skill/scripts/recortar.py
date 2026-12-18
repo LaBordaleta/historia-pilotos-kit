@@ -8,6 +8,7 @@ retrato, pegatina y objeto: quita el fondo verde, añade un borde blanco de pega
   Los retratos salen además cuadrados (para la galería y la cabecera).
 escena: JPG 1920 × 1080.  foto (real, de fotos.py): JPG de hasta 1920 px, sin recortar.
 """
+import json
 import sys
 from pathlib import Path
 
@@ -111,6 +112,9 @@ def main():
     dest = d / "publico" / "img"
     dest.mkdir(parents=True, exist_ok=True)
     avisos, hechos, medidas = [], [], {}
+    # huella de cada original: la fecha no vale, las imágenes de Flow llegan con la hora del zip
+    huellas_f = d / "montaje" / "huellas_recorte.json"
+    huellas = json.loads(huellas_f.read_text(encoding="utf-8")) if huellas_f.exists() else {}
     for i in datos["imagenes"]:
         iid, tipo = i["id"], i["tipo"]
         if tipo == "foto":
@@ -121,7 +125,11 @@ def main():
         salida = dest / (f"{iid}.jpg" if tipo in ("escena", "foto") else f"{iid}.png")
         if not origen:
             continue
-        if a.rehacer or not salida.exists() or salida.stat().st_mtime < origen.stat().st_mtime:
+        huella = [origen.stat().st_size, round(origen.stat().st_mtime)]
+        if a.rehacer or not salida.exists() or huellas.get(iid) != huella:
+            huellas[iid] = huella
+            huellas_f.parent.mkdir(exist_ok=True)
+            huellas_f.write_text(json.dumps(huellas), encoding="utf-8")
             if tipo == "escena":
                 escena(origen).save(salida, quality=90)
             elif tipo == "foto":

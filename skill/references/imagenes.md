@@ -67,3 +67,26 @@ Para que el espectador vea **el sitio de verdad**: el circuito, la fábrica del 
 
 ## Revisar
 `recortar.py --hoja` hace las hojas `montaje/hoja_recortes_N.jpg`. Mira todas: recortes limpios (sin halo verde), nada cortado por el borde (el script avisa), el protagonista reconocible y parecido en todas. Para rehacer una: borra `imagenes/NNNN.png` (número en `numeros.json`), ajusta el prompt y vuelve a lanzar la fase.
+
+## Errores que se repiten (Hamilton, 2026-12-17)
+- Coches anteriores a 2018: pedir siempre «open cockpit, no halo». Desde 2018, «with halo».
+- Garajes: «Formula 1 pit garage, no road cars»; si no, salen talleres con turismos o interiores de coche de calle.
+- Color del casco en cada época, escrito en cada prompt: Flow lo inventa cuando no se dice.
+- Quien va de calle: «He is NOT wearing a racing suit».
+- El mono liso de un color no gusta: describir hombros, franjas y detalles del equipo.
+
+## Lo que enseñó Schumacher (2026-12-17)
+- **Nunca exageres la mandíbula o la barbilla** en el aspecto («long prominent chin»): Flow estira la cara entera. Al usuario le salió «súper alargada». Escribe «wide square face, NOT a long face» y describe los rasgos sin adjetivos de tamaño.
+- **Del protagonista, 3 opciones** en la primera hoja (`msc_a`, `msc_b`, `msc_c`) y que elija por número. De los demás, una.
+- **El casco, en todos los prompts donde se ve un coche**, también en los planos lejanos y en los de los rivales. Es lo que más hubo que rehacer (8 de 18).
+- La época de la oficina también se escribe: «year 1991, corded telephone, no computers, no screens, no tablet».
+- Personas reales secundarias sin busto: describe también el tono de piel y el pelo, o Flow los inventa.
+- Pantallas de televisión en bares: di qué se ve («racing cars on a track, no football»).
+
+## Lo que enseñó Sainz (2026-12-17)
+- Con fotos que pasa el usuario sale a la segunda: **pídeselas al empezar**, una por persona, y compara cada busto al lado de su foto antes de enseñarlo.
+- Pelo: di si tapa las orejas, el largo en centímetros y el tono exacto; «thick grey silver hair» salió largo y blanco. «Very short» acaba en casquete: «three centimetres long, visible strands».
+- Empieza el aspecto con «faithful realistic likeness, natural human proportions, only very mild caricature».
+- Barba corta: «three-day stubble, close to the skin, NOT a full beard».
+- **Si a la segunda no convence, no lo describas otra vez desde cero**: coge el dibujo que más se acerca como referencia (`flow_agent_images`, Nano Banana 2.1) y pide «Correct his looks:» con los fallos uno a uno (pelo, cejas, nariz, ancho de cara), en 4 versiones, y «Ordinary friendly man, NOT a handsome model». Flow tiende a hacer galanes.
+- **Famosos: prueba primero solo con el nombre** («Cartoon portrait of Carlos Sainz Sr., the Spanish rally driver…, recognizable true likeness»), sin referencia ni descripción de rasgos. Idea del usuario en Sainz: salió mejor que tres tandas describiéndolo. Pide el verde exacto «#00FF00» o sale oscuro.

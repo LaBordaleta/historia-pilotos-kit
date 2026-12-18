@@ -4,7 +4,8 @@ import {Fondo, Grano, H, Imagen, LETRA, TITULAR, W, lineal, muelle, suave, useTe
 import {Calendario, Elementos, Etiqueta, Marcas, Rotulos} from './Elementos';
 import {Capitulo, Plano, PlanoEscena, PlanoGaleria, PlanoMapa} from './tipos';
 import {Suscribir} from './Suscribir';
-import {Capitulo as Semaforo, Circuito, Clasificacion, Duelo, Evolucion, Palmares, Parrilla, Trayectoria, Velocimetro} from './Carreras';
+import {Separador} from './Separador';
+import {Circuito, Clasificacion, Duelo, Evolucion, Palmares, Parrilla, Trayectoria, Velocimetro} from './Carreras';
 import {Coche, Dorsal, Escuderia, Fichaje, Taquilla, Vestuario, Vitrina} from './Equipos';
 import {Barras, CarreraBarras, Cifras, Comparativa, Companeros, Dinero, Porcentaje, Temporada} from './Datos';
 import {AntesDespues, Bandera, Cronometro, Cuentas, Estrategia, Fotofinish, Fx, Podio, Portada, Radio, Relaciones, Tiempos, Vinetas} from './Relato';
@@ -22,7 +23,7 @@ export const PlanoVista: React.FC<{p: Plano; cap?: Capitulo; fija?: boolean}> = 
   else if (p.tipo === 'mapa') cuerpo = <Mapa p={p} f={f} />;
   else if (p.tipo === 'galeria') cuerpo = <Galeria p={p} f={f} fija={fija} />;
   else if (p.tipo === 'suscribir') cuerpo = <Suscribir p={p} f={f} />;
-  else if (p.tipo === 'capitulo') cuerpo = <Semaforo p={p} f={f} />;
+  else if (p.tipo === 'capitulo') cuerpo = <Separador p={p} f={f} />;
   else if (p.tipo === 'circuito') cuerpo = <Circuito p={p} f={f} />;
   else if (p.tipo === 'clasificacion') cuerpo = <Clasificacion p={p} f={f} />;
   else if (p.tipo === 'evolucion') cuerpo = <Evolucion p={p} f={f} />;

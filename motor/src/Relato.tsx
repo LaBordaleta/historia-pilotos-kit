@@ -234,15 +234,18 @@ export const Relaciones: React.FC<{p: PlanoRelaciones; f: number}> = ({p, f}) =>
 export const Vinetas: React.FC<{p: PlanoVinetas; f: number}> = ({p, f}) => {
   const t = useTema();
   const n = Math.min(4, p.vinetas.length), w = W / n, S = 70; // S = inclinación del corte
+  // borde izquierdo de cada viñeta: fuera de la pantalla hasta que entra, así la anterior llena el hueco y nunca hay fondo vacío
+  const borde = (i: number) => (i === 0 ? -S : i >= n ? W + S : W + S + 20 + (i * w - W - S - 20) * muelle(f, p.vinetas[i].entra, 1.9));
   return (
     <AbsoluteFill style={{background: t.tinta, overflow: 'hidden'}}>
       {p.vinetas.slice(0, n).map((v, i) => {
-        if (f < v.entra) return null;
-        const k = muelle(f, v.entra, 1.5), l = i ? S : 0, r = i < n - 1 ? S : 0, an = w + l + r, g = 9;
+        const x0 = borde(i), x1 = borde(i + 1), g = i ? 9 : 0, te = v.texto_entra ?? v.entra + 7;
+        if (x0 > W + S || x1 - x0 < 2) return null;
+        const izq = x0 - S, an = x1 - x0 + 2 * S;
         return (
-          <div key={i} style={{position: 'absolute', left: i * w - l, top: (1 - k) * (i % 2 ? 1150 : -1150), width: an, height: H, clipPath: `polygon(${i ? l * 2 + g : 0}px 0, 100% 0, ${an - (r ? 2 * r + g : 0)}px 100%, ${i ? g : 0}px 100%)`}}>
+          <div key={i} style={{position: 'absolute', left: izq, top: 0, width: an, height: H, clipPath: `polygon(${2 * S + g}px 0, ${an}px 0, ${an - 2 * S}px 100%, ${g}px 100%)`}}>
             <Imagen img={v.img} style={{objectFit: 'cover', transform: `scale(${1.05 + lineal(f, v.entra, p.dura) * 0.1})`}} />
-            {v.texto ? <div style={{position: 'absolute', left: '50%', bottom: 70, transform: `translateX(-50%) rotate(-2deg) scale(${muelle(f, v.entra + 7)})`, background: '#FFE45C', color: t.tinta, border: `6px solid ${t.tinta}`, fontFamily: TITULAR, fontSize: cabe(v.texto, w * 0.72, 58), padding: '10px 24px 2px', whiteSpace: 'nowrap'}}>{v.texto.toUpperCase()}</div> : null}
+            {v.texto ? <div style={{position: 'absolute', left: '50%', bottom: 70, transform: `translateX(-50%) rotate(-2deg) scale(${muelle(f, te)})`, background: '#FFE45C', color: t.tinta, border: `6px solid ${t.tinta}`, fontFamily: TITULAR, fontSize: cabe(v.texto, w * 0.72, 58), padding: '10px 24px 2px', whiteSpace: 'nowrap'}}>{v.texto.toUpperCase()}</div> : null}
           </div>
         );
       })}

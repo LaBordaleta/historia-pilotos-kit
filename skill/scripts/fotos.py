@@ -113,7 +113,7 @@ def main():
             creditos[iid] = {"titulo": origen.name, "licencia": "aportada por el usuario", "autor": "", "pagina": ""}
             continue
         lista_f = d / "fotos" / f"{iid}.json"
-        if (solo and iid in solo) or not lista_f.exists():
+        if (solo and iid in solo) or not lista_f.exists() or not leer_json(lista_f):
             for viejo in (d / "fotos").glob(f"{iid}_*.jpg"):
                 viejo.unlink()
             cands = buscar(f["buscar"])

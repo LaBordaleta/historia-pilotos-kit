@@ -18,7 +18,7 @@ P
 @ La primera curva
 Z rye_house
 ```
-`L <equipo> | <palabra>` = logo real, `FX <capa>` = ambiente (lluvia, humo, velocidad, confeti, chispas, flashes, recuerdo), `K` = semáforo de capítulo, `Z` = gráfico de carreras (`references/graficos.md`), `V` = clip animado, `T` = golpe de cámara, `S` = suscripción, `M` = mapa, `F` = fecha, `R` = rótulo, `C`/`A`/`X` = marcas.
+`L <equipo> | <palabra>` = logo real, `FX <capa>` = ambiente (lluvia, humo, velocidad, confeti, chispas, flashes, recuerdo), `K` = separador de capítulo, `Z` = gráfico de carreras (`references/graficos.md`), `V` = clip animado, `T` = golpe de cámara, `S` = suscripción, `M` = mapa, `F` = fecha, `R` = rótulo, `C`/`A`/`X` = marcas. `R texto | en | estilo | x,y`: si en la hoja tapa una cara, muévelo con x,y (píxeles de 1920×1080).
 
 Los capítulos son **etapas de su vida** (`capitulos.json`), no personas. La cabecera muestra el título, los años y la cara de esa época. Los planos van a corte seco.
 
@@ -37,7 +37,7 @@ Un archivo por bloque del guion en `<P>/escenas/`, en orden (`00_gancho.json`, `
 - **Las caras cuentan**: en cada capítulo, al menos dos primeros planos con una expresión clara (miedo, rabia, alivio) y una escena de la persona sin casco, lejos de la pista.
 - **Continuidad**: el objeto o la imagen que vuelve (`historia.md`) se dibuja igual las tres veces.
 - **Aceleración**: hacia el giro, planos cada vez más cortos (3 s, 2 s, 1,5 s); después, uno largo que respire con la cámara lenta y sin rótulos.
-- **Gancho**: primer fotograma con una cara o una acción, nunca un rótulo ni un fondo vacío. Un cambio cada 1,5-3 s, un clip animado y un `T` en el golpe más fuerte.
+- **Gancho**: primer fotograma con una cara o una acción, nunca un rótulo ni un fondo vacío. Un cambio cada 1,5-3 s, un clip animado solo en el primer plano y un `T` en el golpe más fuerte.
 - El movimiento tiene motivo: acerca cuando crece la tensión, aleja cuando se queda solo. No todo a la vez.
 
 ## Anclajes
@@ -51,7 +51,7 @@ Un archivo por bloque del guion en `<P>/escenas/`, en orden (`00_gancho.json`, `
 |---|---|
 | `elementos` | piezas que entran (ver abajo) |
 | `fecha` | hoja de calendario arriba a la izquierda: `{"grande": "1980", "peque": "8 dic", "en": "ocho de diciembre"}` |
-| `rotulos` | textos: `{"texto": "Hospital Roosevelt", "en": "hospital", "estilo": "cartel"}`. Estilos: `cartel` (banda roja arriba), `cifra` (número enorme, con `x`,`y`), `cita` (frase entre comillas; no pongas comillas en el texto), `dato` (franja oscura abajo a la izquierda con un dato corto: «Repsol Honda», «Covid-19 · Bolonia»), `ficha` (tarjeta a la derecha con título y `lineas`; normalmente la pone sola preparar.py). Opcional `sale` |
+| `rotulos` | textos: `{"texto": "Hospital Roosevelt", "en": "hospital", "estilo": "cartel"}`. Estilos: `cartel` (banda oscura arriba; máximo uno por minuto), `cifra` (número enorme, con `x`,`y`), `cita` (frase entre comillas; no pongas comillas en el texto), `dato` (franja oscura abajo a la izquierda con un dato corto: «Repsol Honda», «Covid-19 · Bolonia»), `ficha` (tarjeta a la derecha con título y `lineas`; normalmente la pone sola preparar.py). Opcional `sale` |
 | `marcas` | dibujos encima de la imagen, en fracciones 0-1 del cuadro: `[{"tipo": "circulo", "x": 0.55, "y": 0.62, "r": 0.15, "texto": "Simoncelli", "en": "cae"}]`. Tipos: `circulo` (rotulador amarillo que rodea algo), `flecha` (señala el punto desde arriba), `cruz`. En una escena se mueven con la cámara |
 | `cabecera` | `false` para quitar la ficha del protagonista en ese plano |
 
@@ -73,6 +73,9 @@ Satélite con viaje de zoom. `"mapa": "<id de mapas.json>"`.
 Imágenes: Sentinel-2 cloudless **2016** de EOX (CC BY 4.0, uso comercial con crédito: el crédito sale en la esquina del mapa y va en la descripción). No cambies a las capas de años posteriores: son de uso no comercial.
 
 `mapas.json`: `{"nyc": {"centro": [40.776, -73.976], "zoom": 13, "niveles": 4}}`. Zoom de la imagen más cercana: 3 continente, 5 país grande, 7 región, 10 área, 12 ciudad, 14 barrio. Cada nivel es 2 zooms más lejos que el siguiente.
+
+### Botón discreto (`B`)
+`B <palabra> | <izq|der>` dentro de un plano del capítulo 1: sale en una esquina de abajo, por encima de los planos que vengan, pulsa el like y «Suscríbete» y se va a los 5,5 s. Ponlo en un momento alegre (nunca en uno triste o tenso) y en el lado donde no tape caras ni rótulos: míralo en las hojas.
 
 ### `suscribir`
 Es la pausa de suscripción de la mitad del vídeo, el único plano del bloque `## Suscríbete`. En `planos.txt`:
@@ -112,7 +115,7 @@ Muestra un titular («¿TE ESTÁ GUSTANDO?», o «ENJOYING THE VIDEO?» si `idio
 - En una escena de pelea, `"golpes": ["palabra", …]` da un golpe fuerte de cámara (tirón de zoom, temblor, destello y sonido de golpe) en esas palabras.
 
 ## Gráficos encima (lo pidió el usuario: «más trabajo de Remotion»)
-**Ningún plano de fondo liso con un sticker solo y nada más.** Cada plano de pegatinas lleva al menos uno de estos: cartel con nombre, `dato`, `senal`, `rotulo` de la pieza, cifra o cita. En concreto:
+**Ningún plano de fondo liso con un sticker solo y nada más.** Pero la solución es **otra pieza, un objeto, un gesto o un ambiente**, no un cartel: los rótulos, los justos y nunca para repetir lo que ya dice la voz. Cuando sí hagan falta:
 - **Personas**: cartel con su nombre **solo la primera vez en todo el vídeo** (automático; pon `"nombre"` a los secundarios en imagenes.json). Nada de repetir nombres: al protagonista de su capítulo no se le pone (ya está en la cabecera y la ficha). El usuario se quejó de que se repetían demasiado.
 - **Fichas** (`<P>/fichas.json`, por id de persona: `{"ham": ["Reino Unido", "7 mundiales", "Dorsal 44"]}`): salen solas la primera vez que esa persona está sola sobre fondo neutro, fuera del gancho. Para el piloto y 2-3 rivales; los datos, dichos por la voz en ese plano.
 - **Golpes y accidentes en escena**: un `circulo` con el nombre sobre quien cae, o una `flecha` sobre el coche, el camión, el arma, el lugar. Mira la imagen (con una rejilla) para poner x, y.
@@ -124,9 +127,13 @@ Muestra un titular («¿TE ESTÁ GUSTANDO?», o «ENJOYING THE VIDEO?» si `idio
 - Textos cortos (2-6 palabras), datos comprobados; lo dudoso con «¿…?».
 
 ## Ritmo (lo que hace funcionar el formato)
-- Algo nuevo en pantalla **cada 2-4 s**: una pieza que entra, una burbuja, un rótulo, un cambio de plano.
+- Algo nuevo en pantalla **cada 2-4 s**: un cambio de plano, un movimiento de cámara, una pieza que entra. El ritmo **no** se consigue a base de carteles: uno por minuto como mucho.
 - Plano medio de 5-7 s; nunca más de 9 s con una sola pieza (preparar.py avisa).
-- Cada capítulo mezcla: 35-45 % escenas, 20-30 % gráficos de carreras, 10-20 % fondo neutro, 1-2 fotos reales y algún mapa. Nunca más de 4 planos seguidos del mismo tipo. `preparar.py` lo mide y avisa.
+- Cada capítulo mezcla: 50-60 % escenas, 10-15 % gráficos de carreras (solo los que hagan falta), 10-20 % fondo neutro, 1-2 fotos reales y algún mapa. Nunca más de 4 planos seguidos del mismo tipo. `preparar.py` lo mide y avisa.
 - Las escenas a pantalla completa, para los **momentos fuertes**: la carrera decisiva, el accidente, la bronca en el garaje, el abrazo con su padre.
 - Los mapas, para situar: dónde nació, la mudanza, el viaje a otro país, dónde está el circuito (zoom de 3-4 niveles y, detrás, su trazado con `Z`).
 - Lo que se ve tiene que ser lo que se dice en ese momento.
+
+## Fallos que ya pilló el usuario
+- **Pantalla vacía esperando a la palabra**: ningún plano puede empezar sin nada. `--hojas` fotografía el principio y el final de cada plano construido y avisa con «VACÍO».
+- **Logo gigante encima de una cara**: los logos (`L`) van todos con el mismo peso visual y se colocan solos en la fila. No les pongas `x`, `y` ni píxeles; `a=120` es un 20 % más.

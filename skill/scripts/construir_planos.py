@@ -22,6 +22,8 @@ Formato de planos.txt (una orden por línea; '#' al principio de línea = coment
   R <texto> | <en> | <estilo>                  rótulo (cartel, cifra, cita, dato = franja abajo a la izquierda)
   S <clic> | <campana> | <titular>             pausa de suscripción a mitad de vídeo (bloque «== suscribir»): botón animado,
                                                el cursor lo pulsa en la palabra <clic> y toca la campana en <campana>
+  B <en> | <izq|der>                           botón pequeño de like y suscríbete en una esquina de abajo, encima de los planos (5,5 s). Uno por
+                                               vídeo, hacia la mitad del capítulo 1; <en> vacío = al empezar el plano; der si no se dice
   K                                            semáforo que abre el capítulo (título, años y color salen de capitulos.json)
   Z <id>                                       gráfico de carreras a pantalla completa, definido en graficos.json (references/graficos.md)
   L <equipo> | <en> | <opts>                   logo real de una escudería (PILOTOS/logos) como tarjeta, en un plano P o E; opts: x=, y=, a=, sale=
@@ -77,6 +79,14 @@ def main():
         if iid in imgs:
             if en_gancho and imgs[iid].get("tipo") != "foto":
                 imgs[iid]["alto_impacto"] = True
+            # Si se ha cambiado el prompt en planos.txt, manda el nuevo (sirve para la próxima vez que se genere)
+            if prompt and prompt != imgs[iid].get("prompt") and imgs[iid].get("tipo") not in ("foto", "retrato"):
+                imgs[iid]["prompt"] = prompt
+                quien = quienes(prompt, prots)
+                if quien:
+                    imgs[iid]["prot"] = quien
+                else:
+                    imgs[iid].pop("prot", None)
             return
         if not prompt:
             sys.exit(f"Imagen '{iid}' sin prompt y no definida antes")
@@ -105,6 +115,8 @@ def main():
             if parts[0] not in imgs:
                 imgs[parts[0]] = {"id": parts[0], "tipo": "foto", "buscar": parts[1], "buscar2": parts[2] if len(parts) > 2 else parts[1]}
                 orden_imgs.append(parts[0])
+            else:
+                imgs[parts[0]].update(buscar=parts[1], buscar2=parts[2] if len(parts) > 2 else parts[1])
             continue
         if l.startswith("=="):
             cid = l[2:].strip()
@@ -215,6 +227,9 @@ def main():
             for clave, v in zip(("clic", "campana", "titular"), parts[:3]):
                 if v:
                     plano[clave] = v
+        elif cmd == "B":
+            parts = [x.strip() for x in resto.split("|")] + [""]
+            plano["boton"] = {"lado": parts[1] or "der", **({"en": parts[0]} if parts[0] else {})}
         elif cmd == "F":
             g, p, e = [x.strip() for x in resto.split("|")]
             plano["fecha"] = {"grande": g, "peque": p, "en": e}
@@ -225,6 +240,8 @@ def main():
                 r["en"] = parts[1]
             if r["estilo"] == "cifra":
                 r.update({"x": 960, "y": 200})
+            if len(parts) > 3 and parts[3]:  # R texto | en | estilo | x,y  (para no tapar una cara)
+                r["x"], r["y"] = (int(v) for v in parts[3].split(","))
             plano.setdefault("rotulos", []).append(r)
         else:
             errores.append(f"línea {n}: orden desconocida '{cmd}'")
@@ -247,7 +264,7 @@ def main():
                 continue
             pos = hallado
             subs = [el[k] for el in pl.get("elementos", []) for k in ("rotulo", "senal") if isinstance(el.get(k), dict)]
-            for el in [pl] + pl.get("elementos", []) + pl.get("rotulos", []) + pl.get("marcas", []) + subs + ([pl["fecha"]] if "fecha" in pl else []):
+            for el in [pl] + pl.get("elementos", []) + pl.get("rotulos", []) + pl.get("marcas", []) + ([pl["boton"]] if "boton" in pl else []) + subs + ([pl["fecha"]] if "fecha" in pl else []):
                 for campo in ("en", "sale", "sacudida", "clic", "campana"):
                     v = el.get(campo)
                     if isinstance(v, str) and v:

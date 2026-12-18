@@ -25,8 +25,16 @@ function fila(elems: Elemento[], visibles: number[]): Record<number, Caja> {
   return out;
 }
 
-const alto = (e: Elemento) => e.alto ?? (e.tarjeta ? 420 : ALTO);
-const ancho = (e: Elemento) => (e.img.src.startsWith('logos/') ? Math.max(300, (alto(e) * 0.76 * e.img.w) / e.img.h + Math.max(36, alto(e) * 0.24)) : (alto(e) * e.img.w) / e.img.h + (e.tarjeta ? 28 : 0));
+// Tarjeta de logo: mismo peso visual para todos (misma superficie), con topes para los muy alargados o muy altos
+const esLogo = (e: Elemento) => e.img.src.startsWith('logos/');
+const AIRE = 36;
+const cajaLogo = (e: Elemento) => {
+  const r = e.img.w / e.img.h, k = (e.alto ?? 100) / 100; // «a=120» en planos.txt = 20 % más grande
+  const w = Math.min(500, 260 * r, Math.sqrt(72000 * r)) * k;
+  return {w: w + 2 * AIRE, h: w / r + 2 * AIRE};
+};
+const alto = (e: Elemento) => (esLogo(e) ? cajaLogo(e).h : e.alto ?? (e.tarjeta ? 420 : ALTO));
+const ancho = (e: Elemento) => (esLogo(e) ? cajaLogo(e).w : (alto(e) * e.img.w) / e.img.h + (e.tarjeta ? 28 : 0));
 const visible = (e: Elemento, f: number) => f >= e.entra && (e.sale === undefined || f < e.sale);
 
 // Posición de cada elemento en el fotograma f: la fila se reordena con un muelle cada vez que entra o sale uno.
@@ -89,7 +97,7 @@ const Pieza: React.FC<{e: Elemento; i: number; f: number; caja: Caja}> = ({e, i,
     <div style={{position: 'absolute', left: caja.x - w / 2 + dx + temblor, top: cy - h / 2 + dy + (e.tarjeta ? 0 : vida), width: w, height: h, opacity: op,
       transform: `scale(${escalaFinal}) rotate(${(e.giro ?? 0) + (e.tarjeta ? 0 : balanceo)}deg)`, transformOrigin: ancla === 'suelo' ? '50% 100%' : '50% 50%'}}>
       {e.tarjeta ? (
-        <div style={{width: '100%', height: '100%', background: e.img.oscura ? '#17151c' : t.papel, padding: (logo ? Math.max(18, h * 0.12) : 14) * caja.escala, boxSizing: 'border-box', borderRadius: 10,
+        <div style={{width: '100%', height: '100%', background: e.img.oscura ? '#17151c' : t.papel, padding: (logo ? AIRE : 14) * caja.escala, boxSizing: 'border-box', borderRadius: 10,
           boxShadow: '0 18px 40px rgba(0,0,0,0.28)', transform: `rotate(${(azar(i) - 0.5) * 4}deg)`}}>
           <Imagen img={e.img} style={{objectFit: logo ? 'contain' : 'cover', borderRadius: 4}} />
         </div>
@@ -171,7 +179,7 @@ export const Rotulos: React.FC<{rotulos?: Rotulo[]; f: number}> = ({rotulos = []
           return (
             <div key={i} style={{position: 'absolute', left: r.x ?? 1530, top: r.y ?? 230, transform: `translate(-50%,0) scale(${p}) rotate(2deg)`, width: 520, background: t.papel,
               border: `5px solid ${t.tinta}`, borderRadius: 18, overflow: 'hidden', boxShadow: '0 14px 0 rgba(0,0,0,0.22)'}}>
-              <div style={{background: t.acento, color: t.papel, fontFamily: TITULAR, fontSize: 46, padding: '10px 24px 4px', letterSpacing: 1, lineHeight: 1.05}}>{r.texto.toUpperCase()}</div>
+              <div style={{background: t.tinta, color: t.papel, fontFamily: TITULAR, fontSize: 46, padding: '10px 24px 4px', letterSpacing: 1, lineHeight: 1.05}}>{r.texto.toUpperCase()}</div>
               {(r.lineas ?? []).map((l, k) => (
                 <div key={k} style={{fontFamily: LETRA, fontWeight: 900, fontSize: 32, color: t.tinta, padding: '8px 24px', borderTop: k ? `3px dashed ${t.fondo2}` : undefined,
                   opacity: lineal(f, r.entra + 8 + k * 6, r.entra + 14 + k * 6), transform: `translateX(${(1 - suave(f, r.entra + 8 + k * 6, r.entra + 16 + k * 6)) * 40}px)`}}>
@@ -196,7 +204,7 @@ export const Rotulos: React.FC<{rotulos?: Rotulo[]; f: number}> = ({rotulos = []
             </div>
           );
         return (
-          <div key={i} style={{position: 'absolute', left: x, top: y, transform: `translate(-50%,0) scale(${p}) rotate(-1.5deg)`, background: t.acento, color: t.papel, fontFamily: TITULAR,
+          <div key={i} style={{position: 'absolute', left: x, top: y, transform: `translate(-50%,0) scale(${p}) rotate(-1.5deg)`, background: t.tinta, color: t.papel, fontFamily: TITULAR,
             fontSize: 58, padding: '10px 34px 6px', borderRadius: 12, border: `5px solid ${t.tinta}`, boxShadow: '0 12px 0 rgba(0,0,0,0.25)', whiteSpace: 'nowrap', letterSpacing: 1}}>
             {r.texto.toUpperCase()}
           </div>
@@ -302,7 +310,7 @@ export const Marcas: React.FC<{marcas?: Marca[]; f: number; W: number; H: number
             </svg>
             {m.texto ? (
               <div style={{position: 'absolute', left: Math.max(170, Math.min(W - 170, tx)), top: Math.max(130, ty), transform: `translate(-50%,0) scale(${muelle(f, m.entra + 8) * op}) rotate(-2deg)`,
-                whiteSpace: 'nowrap', background: t.acento, color: t.papel, border: `5px solid ${t.tinta}`, borderRadius: 12, fontFamily: TITULAR, fontSize: 44,
+                whiteSpace: 'nowrap', background: t.papel, color: t.tinta, border: `5px solid ${t.tinta}`, borderRadius: 12, fontFamily: TITULAR, fontSize: 44,
                 padding: '6px 22px 2px', boxShadow: '0 8px 0 rgba(0,0,0,0.25)'}}>
                 {m.texto.toUpperCase()}
               </div>

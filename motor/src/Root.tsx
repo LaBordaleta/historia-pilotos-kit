@@ -2,7 +2,9 @@ import React from 'react';
 import {AbsoluteFill, Composition, Sequence, interpolate, useCurrentFrame} from 'remotion';
 import {Fondo, H, Imagen, TEMA_BASE, TITULAR, TemaCtx, W} from './comun';
 import {PlanoVista} from './Planos';
+import {BotonDiscreto} from './BotonDiscreto';
 import {Miniatura, Video} from './tipos';
+import {MiniaturaPiloto, MiniaturaPilotoVista} from './MiniaturaPiloto';
 
 const FUNDIDO = 8;
 
@@ -32,13 +34,19 @@ const VideoComp: React.FC<{video: Video}> = ({video}) => (
           </Sequence>
         );
       })}
+      {(video.avisos ?? []).map((a, i) => (
+        <Sequence key={`aviso${i}`} from={a.desde} durationInFrames={a.dura}>
+          <BotonDiscreto a={a} />
+        </Sequence>
+      ))}
     </AbsoluteFill>
   </TemaCtx.Provider>
 );
 
 // Miniatura: banda de texto arriba, dos escenas a los lados y la cabeza en el centro invadiendo la banda
-const MiniaturaComp: React.FC<{m: Miniatura | null}> = ({m}) => {
+const MiniaturaComp: React.FC<{m: Miniatura | MiniaturaPiloto | null}> = ({m}) => {
   if (!m) return <AbsoluteFill style={{background: '#333'}} />;
+  if ('modelo' in m) return <MiniaturaPilotoVista m={m} />;
   const banda = m.bandaAlto ?? 185; // antes 150: el usuario la quería un poco más ancha
   return (
     <AbsoluteFill style={{background: '#000'}}>
@@ -74,6 +82,6 @@ export const Root: React.FC = () => (
     <Composition id="Video" component={VideoComp} width={W} height={H} fps={30} durationInFrames={90} defaultProps={{video: VACIO}}
       calculateMetadata={({props}) => ({durationInFrames: Math.max(1, Math.round(props.video.total))})} />
     <Composition id="Banner" component={BannerComp} width={W} height={H} fps={30} durationInFrames={1} defaultProps={{texto: 'SUSCRÍBETE', tema: {}}} />
-    <Composition id="Miniatura" component={MiniaturaComp} width={W} height={H} fps={30} durationInFrames={1} defaultProps={{m: null as Miniatura | null}} />
+    <Composition id="Miniatura" component={MiniaturaComp} width={W} height={H} fps={30} durationInFrames={1} defaultProps={{m: null as Miniatura | MiniaturaPiloto | null}} />
   </>
 );

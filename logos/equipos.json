@@ -917,5 +917,42 @@
   "anios": "IndyCar",
   "color": "#14256B",
   "color2": "#E4002B"
+ },
+ "lancia": {
+  "nombre": "Lancia",
+  "categoria": [
+   "rally"
+  ],
+  "color": "#1B3A7A",
+  "color2": "#FFFFFF",
+  "color3": "#C8102E",
+  "origen": "enwiki:Lancia Logo White.png",
+  "licencia": "Public domain",
+  "oscura": true
+ },
+ "dakar": {
+  "nombre": "Dakar",
+  "categoria": [
+   "rally"
+  ],
+  "color": "#C9701B",
+  "color2": "#17151c",
+  "origen": "enwiki:Dakar logo.svg",
+  "licencia": "Fair use",
+  "oscura": false
+ },
+ "toyota_clasico": {
+  "nombre": "Toyota",
+  "anios": "1989 – 2016",
+  "color": "#E4002B",
+  "color2": "#FFFFFF",
+  "color3": "#16141A",
+  "origen": "enwiki:Toyota carlogo.svg",
+  "licencia": "Public domain",
+  "oscura": false,
+  "categoria": [
+   "rally",
+   "resistencia"
+  ]
  }
 }

@@ -128,6 +128,9 @@ def convertir(defin, dura, momento, img, circuitos, norm, equipo=None, bandera=N
         return v
 
     sal = pasar(g)
+    if tipo == "vinetas" and sal["vinetas"]:  # la primera llena la pantalla desde el corte; su letrero espera a la palabra
+        v = sal["vinetas"][0]
+        v["texto_entra"], v["entra"] = v["entra"], 0
     if tipo in ("circuito", "evolucion"):
         fin_d = min(60, round(dura * 0.5)) if tipo == "circuito" else round(dura * 0.8)
         d = g.get("dibuja", [None, None])
@@ -250,6 +253,8 @@ def convertir(defin, dura, momento, img, circuitos, norm, equipo=None, bandera=N
             sal[c] = momento(g.get("en" if c == "entra" else c), round(dura * parte))
             if n.get("sonidos", {}).get(c):
                 sons.append((sal[c], n["sonidos"][c]))
+        if tipo == "contacto" and g.get("arranca"):
+            sons += [(max(0, sal["cambia"] - 12), "arranque"), (sal["cambia"], "encendido")]
         for c in n.get("color_en", []):
             for x in [sal] if c == "." else sal[c] if isinstance(sal[c], list) else [sal[c]]:
                 if not x.get("color"):
@@ -285,7 +290,7 @@ def ritmo(planos, fps):
         t.append(p["desde"])
         t += [p["desde"] + m for m in momentos(p) if 0 <= m < p["dura"]]
         if p["tipo"] in SIGUEN or p.get("video"):
-            t += range(p["desde"], p["desde"] + p["dura"], fps)
+            t += range(int(p["desde"]), int(p["desde"] + p["dura"]), fps)
     t = sorted(set(t)) + [planos[-1]["desde"] + planos[-1]["dura"]] if planos else []
     if len(t) < 2:
         return []
@@ -331,28 +336,29 @@ def variedad(planos, fps, tipos_img):
         return av  # en una prueba corta no tiene sentido exigir el reparto
     if tiempo["fondo neutro"] / total > 0.30:
         av.append(f"VARIEDAD: {100 * tiempo['fondo neutro'] / total:.0f} % de fondo neutro (máximo 30 %): pasa planos a escena, foto o gráfico")
-    if tiempo["gráfico"] / total < 0.12:
-        av.append(f"VARIEDAD: solo {100 * tiempo['gráfico'] / total:.0f} % de gráficos de carreras (mínimo 12 %)")
+    if tiempo["gráfico"] / total > 0.18:
+        av.append(f"GRÁFICOS: {100 * tiempo['gráfico'] / total:.0f} % del vídeo (máximo 18 %): deja los justos y pasa el resto a escena")
     if not tiempo["foto real"]:
         av.append("VARIEDAD: ninguna foto real")
     graf = [p["tipo"] for p in planos if p["tipo"] in TIPOS]
     for k, n in Counter(graf).items():
-        if n > 3:
-            av.append(f"VARIEDAD: el gráfico «{k}» sale {n} veces (máximo 3): cambia alguno por otro del catálogo")
+        if n > 2:
+            av.append(f"GRÁFICOS: «{k}» sale {n} veces (máximo 2): quita alguno o cuéntalo con una escena")
     for a, b in zip(graf, graf[1:]):
         if a == b:
             av.append(f"VARIEDAD: dos gráficos «{a}» seguidos")
-    if total > 600 * fps and len(set(graf)) < 12:
-        av.append(f"VARIEDAD: solo {len(set(graf))} tipos de gráfico distintos (mínimo 12 en un vídeo de 15 min): mira el catálogo de graficos.md")
-    racha, ultimo_graf = 1, 0
+    minutos = total / fps / 60
+    if len(graf) > max(3, 0.85 * minutos):
+        av.append(f"GRÁFICOS: {len(graf)} en {minutos:.0f} min (unos {0.7 * minutos:.0f} como mucho): quédate con los que cuentan algo que la escena no puede")
+    carteles = sum(1 for p in planos for r in p.get("rotulos") or [] if r.get("estilo", "cartel") in ("cartel", "ficha", "dato"))
+    carteles += sum(1 for p in planos for m in p.get("marcas") or [] if m.get("texto"))
+    if carteles > max(3, 1.2 * minutos):
+        av.append(f"CARTELES: {carteles} en {minutos:.0f} min (máximo uno por minuto): quita los que repiten lo que ya dice la voz")
+    racha = 1
     for a, b in zip(planos, planos[1:]):
         racha = racha + 1 if clase(a) == clase(b) else 1
         if racha == 5:
             av.append(f"VARIEDAD: más de 4 planos seguidos de «{clase(b)}» hacia {b['desde'] / fps:.0f} s")
-        if clase(b) == "gráfico":
-            if b["desde"] - ultimo_graf > 75 * fps:
-                av.append(f"VARIEDAD: {(b['desde'] - ultimo_graf) / fps:.0f} s sin un gráfico de carreras, hasta {b['desde'] / fps:.0f} s")
-            ultimo_graf = b["desde"] + b["dura"]
     for p in planos:
         if p["tipo"] == "escena" and p["dura"] > 6 * fps and not any(p.get(k) for k in ("elementos", "rotulos", "marcas", "fecha", "video")):
             av.append(f"VARIEDAD: escena de {p['dura'] / fps:.1f} s sin nada encima hacia {p['desde'] / fps:.0f} s: pártela en dos")

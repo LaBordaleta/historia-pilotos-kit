@@ -150,6 +150,7 @@ def main():
     cate = logos.CATEGORIAS[categoria]
     tema = {**cfg["tema"], "vehiculo": cate["vehiculo"], **(leer_json(d / "tema.json") if (d / "tema.json").exists() else {})}
     errores, avisos, sonidos, sin_logo = [], [], [], set()
+    botones = []
 
     def img(iid, donde):
         if iid not in tipos:
@@ -256,7 +257,10 @@ def main():
                 if not im:
                     errores.append(f"{donde}: no hay logo de '{e['equipo']}'")
                     continue
-                e = {"tarjeta": True, "nombre": False, "img": "", "alto": min(300, round(560 * im["h"] / im["w"])), **e}
+                e = {"tarjeta": True, "nombre": False, "img": "", **e}
+                if e.get("alto", 100) > 160:
+                    avisos.append(f"{donde}: «a=» en un logo es un porcentaje (100 = normal), no píxeles")
+                    e["alto"] = 160
             else:
                 im = img(e["img"], donde)
             if not im:
@@ -343,6 +347,11 @@ def main():
             elems[0].pop("nombre", None)  # el nombre ya es el título de la ficha
             elems[0].setdefault("x", 620)
             x = {**x, "rotulos": [{"texto": quien[solo], "estilo": "ficha", "lineas": [l for l in lineas if l], "en": 0.7}]}
+        if "boton" in x:  # like + suscríbete discreto, en una esquina y por encima de los planos siguientes
+            ini = desde + momento(x["boton"].get("en"), 0)
+            botones.append({"desde": ini, "dura": 165, "like": 40, "clic": 75, "lado": x["boton"].get("lado", "der"),
+                            "boton": ["SUBSCRIBE", "SUBSCRIBED"] if str(cfg.get("idioma", "es")).lower().startswith("en") else ["SUSCRÍBETE", "SUSCRITO"]})
+            sonidos += [{"t": ini / FPS, "tipo": "pop"}, {"t": (ini + 40) / FPS, "tipo": "clic"}, {"t": (ini + 75) / FPS, "tipo": "clic"}]
         if "rotulos" in x:
             sal["rotulos"] = []
             for r in x["rotulos"]:
@@ -429,6 +438,15 @@ def main():
                 errores.append(f"{donde}: el capítulo '{pl['cap']}' no está en capitulos.json")
                 continue
             sal.update({"numero": list(defs_caps).index(pl["cap"]) + 1, "titulo": c["titulo"], "color": c.get("color", tema["acento"]), "apaga": min(50, round(dura * 0.45))})
+            sal["total"] = len(defs_caps)
+            if c.get("etapa"):
+                sal["etapa"] = c["etapa"]
+            else:
+                avisos.append(f"{donde}: falta «etapa» en capitulos.json (Infancia, Debut…)")
+            if c.get("imagen"):
+                sal["fondo"] = img(c["imagen"], donde)
+                if c.get("foco"):
+                    sal["foco"] = c["foco"]
             if c.get("anios"):
                 sal["anios"] = c["anios"]
             if c.get("cara"):
@@ -439,9 +457,7 @@ def main():
                     errores.append(f"{donde}: el equipo '{c['equipo']}' de capitulos.json no está en la biblioteca")
                 elif eq.get("logo"):
                     sal["logo"] = eq["logo"]
-            for n in range(5):
-                sonidos.append({"t": (desde + round(sal["apaga"] / 6 * (n + 0.4))) / FPS, "tipo": "luz"})
-            sonidos.append({"t": (desde + sal["apaga"]) / FPS, "tipo": "salida"})
+            sonidos.append({"t": desde / FPS, "tipo": "salida"})
         elif sal["tipo"] == "grafico":
             gid = x.get("grafico")
             if gid not in defs_graf:
@@ -474,7 +490,7 @@ def main():
                 errores.append(f"{pl['archivo']}: el capítulo '{cap}' no está en capitulos.json")
             else:
                 q = defs_caps[cap]
-                c = caps.setdefault(cap, {"nombre": q["titulo"], "anios": q.get("anios", ""), "desde": desde, "hasta": hasta})
+                c = caps.setdefault(cap, {"nombre": q["titulo"], "anios": " · ".join(s for s in (q.get("etapa"), q.get("anios")) if s), "desde": desde, "hasta": hasta})
                 if q.get("color"):
                     c["color"] = q["color"]
                 c["hasta"] = hasta
@@ -485,12 +501,18 @@ def main():
     for s, pl in zip(salida, planos):
         if s["dura"] > 9 * FPS and len(s.get("elementos", [])) <= 1 and s["tipo"] == "pegatinas":
             avisos.append(f"{pl['donde']}: {s['dura'] / FPS:.1f} s con una sola pieza: añade algo que entre")
+    if len(salida) > 60:  # vídeo entero: los dos avisos de suscripción que quiere el usuario
+        if len(botones) != 1:
+            avisos.append(f"SUSCRÍBETE: {len(botones)} botones discretos; va uno a mitad del capítulo 1 (orden B en planos.txt)")
+        pausa = next((s["desde"] / total for s in salida if s["tipo"] == "suscribir"), None)
+        if pausa is None or not 0.4 <= pausa <= 0.6:
+            avisos.append("SUSCRÍBETE: falta la pausa de mitad de vídeo" if pausa is None else f"SUSCRÍBETE: la pausa cae al {pausa:.0%}; tiene que ir a la mitad, entre dos capítulos")
     errores = list(dict.fromkeys(errores))
     if errores:
         fin("\n".join(errores))
     if sin_logo:
         print(f"HUECOS DE LOGO SIN RELLENAR (sale el nombre escrito): {', '.join(sorted(sin_logo))}. logos.py --proyecto <P> --revisar")
-    video = {"fps": FPS, "total": total, "tema": tema, "capitulos": list(caps.values()), "planos": salida}
+    video = {"fps": FPS, "total": total, "tema": tema, "capitulos": list(caps.values()), "planos": salida, "avisos": botones}
     guardar_json(d / "publico" / "video.json", video)
     guardar_json(d / "publico" / "sonidos.json", sorted(sonidos, key=lambda s: s["t"]))
     n_el = sum(len(s.get("elementos", [])) for s in salida)
